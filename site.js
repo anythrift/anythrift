@@ -18,7 +18,8 @@ function boot() {
   window.AT_SITE = { data: D, money: money, esc: esc };
 
   var bar = $("#sample-bar");
-  if (bar) bar.hidden = !D.sample;
+  if (bar) bar.hidden = !!D.live;
+  var EX = '<span class="pill ex">Example</span>';
 
   // Simple line drawings stand in for photos until real ones exist.
   var ICONS = {
@@ -41,13 +42,14 @@ function boot() {
   var PIN = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>';
 
   function cardHtml(i) {
-    var sold = i.status === "sold";
+    var sold = i.status === "sold", held = i.status === "pending";
     var priceHtml = sold ? '<span class="pill warn">Sold</span>'
+      : held ? '<span class="pill hold">On hold</span>'
       : i.ship_price != null
         ? '<div class="price"><span class="ptag">' + money(i.ship_price) + '</span></div>'
         : '<span class="pill">In-store only</span>';
     return '<a class="card" data-id="' + esc(i.id) + '" href="' + page("item-" + esc(i.id) + ".html") + '">' + photo(i.category, i.title, (i.photos || [])[0], sold) +
-      '<div class="body"><span class="cat">' + esc(i.category) + '</span><h3>' + esc(i.title) + '</h3>' + priceHtml +
+      '<div class="body"><span class="cat">' + esc(i.category) + (i.example ? " " + EX : "") + '</span><h3>' + esc(i.title) + '</h3>' + priceHtml +
       '<div class="meta">' + PIN + esc(i.store) + ", " + esc(i.town) + "</div></div></a>";
   }
   window.AT_SITE.cardHtml = cardHtml;
@@ -56,18 +58,27 @@ function boot() {
   var grid = $("#grid");
   if (grid) {
     var q = $("#q"), sort = $("#sort"), count = $("#count"), chips = $("#chips"), current = "";
+    var shopId = new URLSearchParams(location.search).get("store") || "";
+    var shopF = shopId && (D.stores || []).filter(function (s) { return s.id === shopId; })[0];
+    var shopNote = $("#shop-filter");
+    if (shopNote && shopF) {
+      shopNote.hidden = false;
+      shopNote.innerHTML = "Showing finds at <strong>" + esc(shopF.name) + "</strong>, " + esc(shopF.town) +
+        '. <a href="' + page("index.html") + '">Show all shops</a>';
+    }
     var cats = D.items.map(function (i) { return i.category; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     chips.innerHTML = ['<button type="button" class="chip-btn" aria-pressed="true" data-cat="">All</button>'].concat(cats.map(function (c) {
       return '<button type="button" class="chip-btn" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
     })).join("");
     var st = $("#stat-items"), ss = $("#stat-shops");
     if (st) st.textContent = D.items.filter(function (i) { return i.status !== "removed"; }).length;
-    if (ss) ss.textContent = (D.stores || []).length;
+    if (ss) ss.textContent = (D.stores || []).filter(function (s) { return D.items.some(function (i) { return i.store === s.name && i.status !== "removed"; }); }).length;
 
     var render = function () {
       var term = q.value.trim().toLowerCase();
       var list = D.items.filter(function (i) {
         if (i.status === "removed") return false;
+        if (shopF && i.store !== shopF.name) return false;
         if (current && i.category !== current) return false;
         if (!term) return true;
         return (i.title + " " + i.category + " " + i.description + " " + i.town + " " + i.store).toLowerCase().indexOf(term) > -1;
@@ -135,35 +146,41 @@ function boot() {
   }
 
   var mapEl = $("#map");
-  if (mapEl && D.stores) {
+  var countAt = function (s) { return D.items.filter(function (i) { return i.store === s.name && i.status !== "removed"; }).length; };
+  var mapStores = (D.stores || []).filter(function (s) { return countAt(s) > 0; });
+  var realShops = mapStores.some(function (s) { return !s.example; });
+  if (mapEl && mapStores.length) {
     var list = $("#store-list"), out = $("#store-items");
     var pick = function (id) {
-      var st = D.stores.filter(function (s) { return s.id === id; })[0];
+      var st = mapStores.filter(function (s) { return s.id === id; })[0];
       if (!st) return;
       $$(".m-pin, .store-list button").forEach(function (n) { n.classList.toggle("is-active", n.getAttribute("data-store") === id); });
       var its = D.items.filter(function (i) { return i.store === st.name && i.status !== "removed"; });
       out.setAttribute("data-store", st.id);
-      out.innerHTML = '<div class="store-head"><h2>' + esc(st.name) + '</h2><p class="fine">' + PIN + esc(st.town) + " · " + esc(st.kind) + (D.sample ? " (sample)" : "") +
+      out.innerHTML = '<div class="store-head"><h2>' + esc(st.name) + '</h2><p class="fine">' + PIN + esc(st.town) + " · " + esc(st.kind) + (st.example ? " · Example shop" : "") +
         " · Open " + esc(st.hours) + '</p></div><div class="grid">' + its.map(cardHtml).join("") + "</div>";
       fire("map");
     };
     var lmap = null, markers = {};
     var fallback = function () {
       if (lmap) { try { lmap.remove(); } catch (e) {} lmap = null; markers = {}; }
-      mapEl.className = "map"; drawMap(mapEl, D.stores, pick);
+      mapEl.className = "map"; drawMap(mapEl, mapStores, pick);
     };
     if (window.L && location.protocol.indexOf("http") === 0) {
       try {
         mapEl.className = "map map-live";
-        mapEl.innerHTML = '<div id="leaflet" style="height:460px"></div><figcaption>Sample shops at approximate locations. Map data © OpenStreetMap contributors.</figcaption>';
+        mapEl.innerHTML = '<div id="leaflet" style="height:460px"></div><figcaption>' + (realShops ? "" : "Example shops at approximate locations. ") + 'Map data © OpenStreetMap contributors.</figcaption>';
         lmap = window.L.map("leaflet", { scrollWheelZoom: false }).setView([40.965, -73.735], 12);
         var tiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(lmap);
         var fails = 0; tiles.on("tileerror", function () { if (++fails === 3) fallback(); });
-        D.stores.forEach(function (s, n) {
+        mapStores.forEach(function (s, n) {
+          var c = countAt(s);
           var mk = window.L.marker([s.lat, s.lng], { title: s.name, alt: s.name }).addTo(lmap)
             .bindTooltip(String(n + 1), { permanent: true, direction: "top", offset: [-15, -12], className: "m-num" })
-            .bindPopup("<strong>" + esc(s.name) + "</strong><br>" + esc(s.town));
+            .bindPopup("<strong>" + esc(s.name) + "</strong>" + (s.example ? " <em>(Example shop)</em>" : "") + "<br>" + esc(s.town) +
+              "<br>Open " + esc(s.hours) + "<br>" + c + " find" + (c === 1 ? "" : "s") +
+              ' · <a href="' + page("index.html") + "?store=" + encodeURIComponent(s.id) + '">See items</a>');
           mk.on("click", function () { pick(s.id); });
           markers[s.id] = mk;
         });
@@ -171,15 +188,15 @@ function boot() {
         pick = function (id) { basePick(id); var mk = markers[id]; if (lmap && mk) { mk.openPopup(); lmap.panTo(mk.getLatLng()); } };
       } catch (e) { fallback(); }
     } else {
-      drawMap(mapEl, D.stores, pick);
+      drawMap(mapEl, mapStores, pick);
     }
-    list.innerHTML = D.stores.map(function (s, n) {
-      var c = D.items.filter(function (i) { return i.store === s.name; }).length;
+    list.innerHTML = mapStores.map(function (s, n) {
+      var c = countAt(s);
       return '<button type="button" data-store="' + esc(s.id) + '"><b>' + (n + 1) + "</b><span>" + esc(s.name) +
-        "<small>" + esc(s.town) + " · " + c + " find" + (c === 1 ? "" : "s") + "</small></span></button>";
+        "<small>" + esc(s.town) + " · " + c + " find" + (c === 1 ? "" : "s") + (s.example ? " · Example" : "") + "</small></span></button>";
     }).join("");
     $$("button", list).forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-store")); }); });
-    pick(D.stores[0].id);
+    pick(mapStores[0].id);
   }
 
   /* ---------- item page ---------- */
@@ -194,16 +211,21 @@ function boot() {
         return;
       }
       document.title = (P ? "dev · " : "") + it.title + " · anythrift";
-      var sold = it.status === "sold";
-      var canShip = it.ship_price != null && !sold;
-      var buy = isLink(it.payment_link)
-        ? '<a class="btn primary" href="' + esc(it.payment_link) + '" rel="noopener">Buy &amp; ship</a>'
-        : '<span class="btn primary" role="button" aria-disabled="true" title="Checkout isn\'t connected yet">Checkout coming soon</span>';
+      var sold = it.status === "sold", held = it.status === "pending";
+      var canShip = it.ship_price != null && !sold && !held;
+      var buy = it.example
+        ? '<span class="btn primary" role="button" aria-disabled="true">Example item — not for sale</span>'
+        : isLink(it.payment_link)
+          ? '<a class="btn primary" href="' + esc(it.payment_link) + '" rel="noopener">Buy &amp; ship</a>'
+          : '<span class="btn primary" role="button" aria-disabled="true" title="Checkout opens soon">Checkout opens soon</span>';
       var tag = sold
         ? '<div class="tag"><span class="pill warn">Sold</span><p class="fine">This one found a home. <a href="' + page("index.html") + '">See what else is in the shop</a>.</p></div>'
-        : '<div class="tag">' +
+        : held
+        ? '<div class="tag"><span class="pill hold">On hold</span><p class="fine">Someone just bought this — it\'s on hold while the shop sets it aside. <a href="' + page("index.html") + '">See what else is in the shop</a>.</p></div>'
+        : '<div class="tag">' + (it.example ? '<p class="fine ex-note">' + EX + " This is an example listing to show how anythrift works. It isn't for sale.</p>" : "") +
             (canShip
-              ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping, shown at checkout</small></div>' +
+              ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping</small></div>' +
+                '<p class="fine">Shipping and sales tax calculated at checkout.</p>' +
                 '<p class="fine">Ships within 7–9 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>' +
                 buy +
                 '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a></p>'
@@ -298,6 +320,32 @@ function boot() {
     }
   }
 
+  // thanks.html: Stripe sends buyers here after paying (thanks.html?item=AT-XXXX&session=cs_...).
+  var thanks = $("#thanks");
+  if (thanks) {
+    var tq = new URLSearchParams(location.search), tid = (tq.get("item") || "").toUpperCase(), sess = tq.get("session") || "";
+    var tit = D.items.filter(function (i) { return i.id.toUpperCase() === tid; })[0];
+    var of = D.orders_feed || {};
+    thanks.innerHTML = '<h1>Thank you for your order!</h1>' +
+      (tit ? (tit.photos && tit.photos[0] ? '<img class="scan-photo" src="' + esc(tit.photos[0]) + '" alt="">' : "") +
+        '<p class="cat">' + esc(tit.id) + " · " + esc(tit.store) + ", " + esc(tit.town) + "</p><h2>" + esc(tit.title) + "</h2>" : "") +
+      "<h2>What happens next</h2>" +
+      "<p>Your card is held, not charged yet. The shop sets your item aside; once it's confirmed we charge your card and ship within 7–9 days. " +
+      "If it already sold in the store, the hold is released and you pay nothing.</p>" +
+      "<p>Stripe has emailed you a receipt. You'll get tracking by email when it ships.</p>" +
+      '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a> · Questions? Email <strong>' + esc(thanks.getAttribute("data-email") || "") + "</strong>" +
+      (tid ? " with order item " + esc(tid) : "") + '.</p><p><a class="btn" href="' + page("index.html") + '">Keep browsing</a></p>';
+    var key = "at_order_" + sess, sent = false;
+    try { sent = !!localStorage.getItem(key); } catch (e) {}
+    if (tit && /^cs_/.test(sess) && of.form && !sent && window.fetch) {
+      var ob = new URLSearchParams();
+      ob.append(of.e_item, tit.id); ob.append(of.e_session, (of.prefix || "") + sess);
+      fetch(of.form, { method: "POST", mode: "no-cors", body: ob }).then(function () {
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      }, function () {});
+    }
+  }
+
   if (!grid && !mapEl && !box && !scan) fire("page");
 }
 
@@ -350,16 +398,40 @@ window.AT_SOLD = (function () {
       return out;
     });
   }
-  return { hash: hash, pinHash: pinHash, load: load };
+  // Orders: thanks.html logs every Stripe checkout (item + session id) to a Google Sheet.
+  // An item with an order row (session id starting "cs_") is "pending": on hold, not buyable.
+  function loadOrders(D) {
+    var feed = D && D.orders_feed;
+    if (!feed || !feed.csv || !window.fetch) return Promise.resolve({});
+    var ids = {};
+    (D.items || []).forEach(function (i) { ids[i.id.toUpperCase()] = i.id; });
+    return fetch(feed.csv + "&_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var out = {};
+      parseCsv(t).slice(1).forEach(function (r) {
+        var id = ids[String(r[1] || "").trim().toUpperCase()], s = String(r[2] || "").trim(), pre = feed.prefix || "";
+        if (pre && s.indexOf(pre) !== 0) return;
+        s = s.slice(pre.length);
+        if (id && /^cs_[A-Za-z0-9_]{10,}$/.test(s)) out[id] = true;
+      });
+      return out;
+    });
+  }
+  return { hash: hash, pinHash: pinHash, load: load, loadOrders: loadOrders, parseCsv: parseCsv };
 })();
 
 (function () {
   var D = window.ANYTHRIFT, started = false;
   function go() { if (!started) { started = true; boot(); } }
-  if (!D || !D.sold_feed || !D.sold_feed.csv || document.body.classList.contains("no-sold-check")) { go(); return; }
+  var hasSold = D && D.sold_feed && D.sold_feed.csv, hasOrders = D && D.orders_feed && D.orders_feed.csv;
+  if (!D || (!hasSold && !hasOrders) || document.body.classList.contains("no-sold-check")) { go(); return; }
   var t = setTimeout(go, 1500);
-  window.AT_SOLD.load(D).then(function (sold) {
+  var safe = function (p) { return p.catch(function () { return {}; }); };
+  Promise.all([safe(window.AT_SOLD.load(D)), safe(window.AT_SOLD.loadOrders(D))]).then(function (r) {
     if (started) return;
-    D.items.forEach(function (i) { if (sold[i.id]) { i.status = "sold"; i.payment_link = ""; } });
-  }).catch(function () {}).then(function () { clearTimeout(t); go(); });
+    var sold = r[0], held = r[1];
+    D.items.forEach(function (i) {
+      if (sold[i.id]) { i.status = "sold"; i.payment_link = ""; }               // sold beats pending
+      else if (held[i.id] && i.status !== "removed") { i.status = "pending"; i.payment_link = ""; }
+    });
+  }).then(function () { clearTimeout(t); go(); });
 })();
