@@ -431,7 +431,7 @@ window.AT_SOLD = (function () {
     var sold = r[0], held = r[1];
     D.items.forEach(function (i) {
       if (sold[i.id]) { i.status = "sold"; i.payment_link = ""; }               // sold beats pending
-      else if (held[i.id] && i.status !== "removed") { i.status = "pending"; i.payment_link = ""; }
+      else if (held[i.id] && i.status !== "removed") { i.status = "sold"; i.payment_link = ""; }   // sold online = same SOLD stamp as sold in store
     });
   }).then(function () { clearTimeout(t); go(); });
 })();
