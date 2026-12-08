@@ -177,7 +177,7 @@ window.ANYTHRIFT = {
       "measurements": "Pit to pit 22 in; length 29 in",
       "description": "Blue and green plaid virgin wool. Made in USA tag.",
       "payment_link": "",
-      "status": "listed",
+      "status": "sold",
       "sold_hash": "11f8f02878f0b55f",
       "example": true,
       "photos": [
@@ -530,7 +530,7 @@ window.ANYTHRIFT = {
       "measurements": "Standard",
       "description": "Tested: powers on, plays.",
       "payment_link": "",
-      "status": "listed",
+      "status": "sold",
       "sold_hash": "56e999140028009c",
       "example": true,
       "photos": [
@@ -832,7 +832,7 @@ window.ANYTHRIFT = {
       "measurements": "Boys / youth M",
       "description": "Nike Tech Fleece full-zip hoodie, black. Zip pockets, fitted hood.",
       "payment_link": "",
-      "status": "live",
+      "status": "sold",
       "sold_hash": "0f5181b50246abed",
       "example": true,
       "photos": [
@@ -904,7 +904,7 @@ window.ANYTHRIFT = {
       "measurements": "Size: Men's S (Relaxed Fit), per the size tag",
       "description": "Carhartt pullover hoodie in cream, large \"Built To Last\" circle C logo on the back.",
       "payment_link": "",
-      "status": "live",
+      "status": "sold",
       "sold_hash": "03dd6a6d4a890224",
       "example": true,
       "photos": [
