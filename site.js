@@ -31,17 +31,7 @@ function boot() {
     Electronics: '<rect x="10" y="20" width="44" height="28" rx="4"/><circle cx="32" cy="34" r="8"/><path d="M22 20l4-6h12l4 6"/>'
   };
   var TINT = { Kitchen: "t1", "Home decor": "t2", Clothing: "t3", Accessories: "t4", Books: "t5", Electronics: "t6" };
-  // Worn rubber-stamp look: rough edges + ink gaps, drawn by an SVG filter added once per page.
-  if (!document.getElementById("at-grunge-svg")) {
-    document.body.insertAdjacentHTML("beforeend",
-      '<svg id="at-grunge-svg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="at-grunge" x="-15%" y="-15%" width="130%" height="130%">' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="warp"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>' +
-      '<feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="4" seed="11" result="speck"/>' +
-      '<feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.2" result="holes"/>' +
-      '<feComposite in="rough" in2="holes" operator="in"/></filter></svg>');
-  }
-  var STAMP = '<div class="sold-stamp" aria-hidden="true"><b>Sold</b></div>';
+  var STAMP = '<div class="sold-stamp" aria-hidden="true"><img src="sold-stamp.png" alt=""></div>';
   function photo(cat, label, src, sold) {
     var st = sold ? STAMP : "", cls = sold ? " is-sold" : "";
     if (src) return '<div class="photo' + cls + '"><img src="' + esc(src) + '" alt="' + esc(label) + (sold ? " (sold)" : "") + '" loading="lazy">' + st + "</div>";

@@ -185,10 +185,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 .photo{container-type:inline-size}
 .photo.is-sold img,.photo.is-sold svg{filter:grayscale(.55) brightness(.97)}
 .sold-stamp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:rgba(255,255,255,.12)}
-.sold-stamp b{font:800 2.6rem/1 "Bricolage Grotesque",Arial,sans-serif;font-size:19cqw;text-transform:uppercase;letter-spacing:.06em;
-  color:#c8102e;border:.1em solid #c8102e;border-radius:.12em;padding:.06em .3em .1em;transform:rotate(-12deg);
-  box-shadow:inset 0 0 0 .05em transparent,inset 0 0 0 .095em #c8102e;background:transparent;opacity:.93;
-  filter:url(#at-grunge)}
+.photo .sold-stamp img,.sold-stamp img{position:static;aspect-ratio:auto;width:86%;height:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(255,255,255,.35))}
 
 /* order states + example labels */
 .pill.hold{background:#fff1cc;color:#7a5200}
