@@ -71,8 +71,11 @@ function boot() {
       return '<button type="button" class="chip-btn" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
     })).join("");
     var st = $("#stat-items"), ss = $("#stat-shops");
-    if (st) st.textContent = D.items.filter(function (i) { return i.status !== "removed"; }).length;
-    if (ss) ss.textContent = (D.stores || []).filter(function (s) { return D.items.some(function (i) { return i.store === s.name && i.status !== "removed"; }); }).length;
+    if (st) st.textContent = D.items.filter(function (i) { return i.status !== "removed" && i.status !== "sold"; }).length;
+    if (ss) {
+      var realShops = (D.stores || []).filter(function (s) { return !s.example && D.items.some(function (i) { return i.store === s.name && i.status !== "removed"; }); }).length;
+      if (realShops) ss.textContent = realShops; else ss.parentNode.style.display = "none";   // no shops counter until real shops exist
+    }
 
     var render = function () {
       var term = q.value.trim().toLowerCase();
@@ -327,14 +330,14 @@ function boot() {
     var tit = D.items.filter(function (i) { return i.id.toUpperCase() === tid; })[0];
     var of = D.orders_feed || {};
     thanks.innerHTML = '<h1>Thank you for your order!</h1>' +
-      (tit ? (tit.photos && tit.photos[0] ? '<img class="scan-photo" src="' + esc(tit.photos[0]) + '" alt="">' : "") +
+      (tit ? (tit.photos && tit.photos[0] ? '<img class="scan-photo thanks-photo" src="' + esc(tit.photos[0]) + '" alt="">' : "") +
         '<p class="cat">' + esc(tit.id) + " · " + esc(tit.store) + ", " + esc(tit.town) + "</p><h2>" + esc(tit.title) + "</h2>" : "") +
       "<h2>What happens next</h2>" +
       "<p>Your card is held, not charged yet. The shop sets your item aside; once it's confirmed we charge your card and ship within 7–9 days. " +
       "If it already sold in the store, the hold is released and you pay nothing.</p>" +
-      "<p>Stripe has emailed you a receipt. You'll get tracking by email when it ships.</p>" +
+      "<p>Your card is held, not charged yet — Stripe will email you once your order is confirmed and charged. You'll get tracking by email when it ships.</p>" +
       '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a> · Questions? Email <strong>' + esc(thanks.getAttribute("data-email") || "") + "</strong>" +
-      (tid ? " with order item " + esc(tid) : "") + '.</p><p><a class="btn" href="' + page("index.html") + '">Keep browsing</a></p>';
+      (tid ? " and mention item " + esc(tid) : "") + '.</p><p><a class="btn" href="' + page("index.html") + '">Keep browsing</a></p>';
     var key = "at_order_" + sess, sent = false;
     try { sent = !!localStorage.getItem(key); } catch (e) {}
     if (tit && /^cs_/.test(sess) && of.form && !sent && window.fetch) {

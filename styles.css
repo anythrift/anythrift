@@ -111,8 +111,7 @@ h2{font-size:1.35rem;font-weight:700}
 .info{display:grid;gap:16px}
 .info h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
 .back{font-size:.88rem;margin:0 0 14px}
-.tag{position:relative;background:var(--tag);border:1.5px solid var(--ink);border-radius:6px 22px 22px 6px;padding:16px 18px 16px 34px;display:grid;gap:12px}
-.tag::before{content:"";position:absolute;left:12px;top:22px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg)}
+.tag{position:relative;background:var(--tag);border:1.5px solid var(--ink);border-radius:6px 22px 22px 6px;padding:16px 18px;display:grid;gap:12px}
 .tag .price{font-size:2rem;line-height:1.1}
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:600 .98rem var(--f-body);border-radius:10px;padding:12px 18px;text-decoration:none;border:1.5px solid var(--accent);cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
@@ -195,3 +194,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 .shop-filter{margin:-4px 0 12px;font-size:.92rem}
 .thanks{max-width:34rem;margin:1.5rem auto}
 .thanks h2{font-size:1.15rem;margin-top:1.2rem}
+
+.thanks-photo{object-fit:contain;background:var(--surface,#f4f1ea);max-height:20rem}
+
+/* mobile header: one-row scrollable nav, one-line preview banner */
+.sample .short{display:none}
+@media (max-width:600px){
+  .top .wrap{gap:6px 12px;padding-block:8px}
+  .top nav{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav ul{flex-wrap:nowrap;white-space:nowrap}
+  .top nav a{font-size:.86rem;padding:5px 9px}
+  .sample .long{display:none}.sample .short{display:inline}
+  .sample .wrap{padding-block:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

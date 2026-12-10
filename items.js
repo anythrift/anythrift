@@ -18,680 +18,23 @@ window.ANYTHRIFT = {
   },
   "stores": [
     {
-      "id": "S1",
-      "name": "Harbor Lane Thrift",
-      "town": "Larchmont",
-      "kind": "Volunteer thrift",
-      "lat": 40.9265,
-      "lng": -73.7495,
-      "hours": "Wed–Sat 11–4",
-      "example": true,
-      "pin_hash": "ded3e48ec8b01f20"
-    },
-    {
-      "id": "S2",
-      "name": "Post Road Consignment",
-      "town": "Mamaroneck",
-      "kind": "Consignment",
-      "lat": 40.9495,
-      "lng": -73.736,
-      "hours": "Tue–Sat 10–5",
-      "example": true,
-      "pin_hash": "7ca64880735cd9b9"
-    },
-    {
-      "id": "S3",
-      "name": "Brook Hill Resale",
-      "town": "Harrison",
-      "kind": "Consignment",
-      "lat": 40.97,
-      "lng": -73.7155,
-      "hours": "Wed–Sat 10–5",
-      "example": true,
-      "pin_hash": "2ab4049a7e33aeaf"
-    },
-    {
-      "id": "S4",
-      "name": "Mill Pond Thrift",
-      "town": "Rye",
-      "kind": "Church thrift",
-      "lat": 40.981,
-      "lng": -73.686,
-      "hours": "Thu 10–1, Sat 10–1",
-      "example": true,
-      "pin_hash": "2895747fc8719ddf"
-    },
-    {
-      "id": "S5",
-      "name": "Weaver Hall Exchange",
-      "town": "New Rochelle",
-      "kind": "Furniture & home consignment",
-      "lat": 40.9125,
-      "lng": -73.783,
-      "hours": "Mon–Sat 11–6",
-      "example": true,
-      "pin_hash": "fcf6349ac43234b9"
-    },
-    {
-      "id": "S6",
-      "name": "Purchase Street Finds",
-      "town": "Port Chester",
-      "kind": "Vintage",
-      "lat": 41.001,
-      "lng": -73.665,
-      "hours": "Thu–Sun 12–6",
-      "example": true,
-      "pin_hash": "451994cd6e577be9"
-    },
-    {
-      "id": "S7",
-      "name": "Chatsworth Attic",
-      "town": "Scarsdale",
-      "kind": "Volunteer thrift",
-      "lat": 41.004,
-      "lng": -73.787,
-      "hours": "Mon 10–12:30",
-      "example": true,
-      "pin_hash": "dc1b6f94daa9e60a"
-    },
-    {
-      "id": "S8",
-      "name": "Grove Street Exchange",
-      "town": "White Plains",
-      "kind": "Thrift",
-      "lat": 41.0335,
-      "lng": -73.764,
-      "hours": "Tue–Thu 10–2",
-      "example": true,
-      "pin_hash": "0b42b1819b50c79d"
-    },
-    {
       "id": "S0",
-      "name": "examplestore1",
+      "name": "Demo shop",
       "town": "Mamaroneck",
       "kind": "Example store",
       "lat": 40.9487,
       "lng": -73.7326,
-      "hours": "Example hours",
+      "hours": "Demo listing — real items from our first test sales",
       "example": true,
       "pin_hash": "9cf34ff050bc660a"
     }
   ],
   "items": [
     {
-      "id": "AT-0001",
-      "title": "Pyrex Butterprint mixing bowl #403 (2.5 qt)",
-      "category": "Kitchen",
-      "store": "Harbor Lane Thrift",
-      "town": "Larchmont",
-      "condition": "Very good",
-      "flaws": "Light utensil marks inside; pattern bright",
-      "measurements": "8.5 in wide x 4.5 in tall",
-      "description": "Turquoise-on-white Amish Butterprint. Oven-safe glass.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "b126bff67e5c5546",
-      "example": true,
-      "photos": [
-        "https://upload.wikimedia.org/wikipedia/commons/1/18/Pyrex1_%282%29.jpg"
-      ],
-      "credit": {
-        "by": "Melissa Highton",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Pyrex1_(2).jpg"
-      },
-      "ship_price": null
-    },
-    {
-      "id": "AT-0002",
-      "title": "Mid-century brass table lamp",
-      "category": "Home decor",
-      "store": "Weaver Hall Exchange",
-      "town": "New Rochelle",
-      "condition": "Good",
-      "flaws": "Patina spots on base; no shade",
-      "measurements": "21 in tall",
-      "description": "Tested and works. Cord in good shape.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "df4d38927d15e5e1",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg/960px-British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg"
-      ],
-      "credit": {
-        "by": "BFP1",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:British_Brass_Banker%27s_Lamp._Patented_in_1929.jpg"
-      },
-      "ship_price": 53.5
-    },
-    {
-      "id": "AT-0003",
-      "title": "Pendleton wool board shirt (M)",
-      "category": "Clothing",
-      "store": "Post Road Consignment",
-      "town": "Mamaroneck",
-      "condition": "Very good",
-      "flaws": "One tiny pull on left sleeve",
-      "measurements": "Pit to pit 22 in; length 29 in",
-      "description": "Blue and green plaid virgin wool. Made in USA tag.",
-      "payment_link": "",
-      "status": "sold",
-      "sold_hash": "11f8f02878f0b55f",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Bias_yoke_flannel_shirt_back.jpg/960px-Bias_yoke_flannel_shirt_back.jpg"
-      ],
-      "credit": {
-        "by": "kellyhogaboom",
-        "license": "CC BY-SA 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Bias_yoke_flannel_shirt_back.jpg"
-      },
-      "ship_price": 41.5
-    },
-    {
-      "id": "AT-0004",
-      "title": "Le Creuset 1.75 qt saucepan (Flame)",
-      "category": "Kitchen",
-      "store": "Brook Hill Resale",
-      "town": "Harrison",
-      "condition": "Good",
-      "flaws": "Light staining inside; no chips found",
-      "measurements": "7 in diameter",
-      "description": "Enameled cast iron with lid.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "82a0ec7a0f687539",
-      "example": true,
-      "photos": [
-        "https://upload.wikimedia.org/wikipedia/commons/0/0f/LCSauce_%282%29.jpg"
-      ],
-      "credit": {
-        "by": "Melissa Highton",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:LCSauce_(2).jpg"
-      },
-      "ship_price": 55.0
-    },
-    {
-      "id": "AT-0005",
-      "title": "Levi's trucker denim jacket (L)",
-      "category": "Clothing",
-      "store": "Post Road Consignment",
-      "town": "Mamaroneck",
-      "condition": "Very good",
-      "flaws": "Light fading at cuffs",
-      "measurements": "Pit to pit 23 in; length 25 in",
-      "description": "Classic medium wash; all buttons present.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "26cf6c73209d90d5",
-      "example": true,
-      "photos": [
-        "https://upload.wikimedia.org/wikipedia/commons/0/03/Denim_jacket.jpg"
-      ],
-      "credit": {
-        "by": "Lucius Kwok",
-        "license": "CC BY-SA 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Denim_jacket.jpg"
-      },
-      "ship_price": 57.0
-    },
-    {
-      "id": "AT-0006",
-      "title": "Set of 4 Dansk stoneware mugs",
-      "category": "Kitchen",
-      "store": "Weaver Hall Exchange",
-      "town": "New Rochelle",
-      "condition": "Good",
-      "flaws": "One mug has faint glaze crawl",
-      "measurements": "4 in tall each",
-      "description": "Speckled blue glaze. Dishwasher safe.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "01f54271631476d9",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Coffee_mugs_cups.jpg/960px-Coffee_mugs_cups.jpg"
-      ],
-      "credit": {
-        "by": "Jon Sullivan",
-        "license": "Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Coffee_mugs_cups.jpg"
-      },
-      "ship_price": null
-    },
-    {
-      "id": "AT-0007",
-      "title": "Coach leather crossbody bag",
-      "category": "Accessories",
-      "store": "Brook Hill Resale",
-      "town": "Harrison",
-      "condition": "Good",
-      "flaws": "Corner wear on bottom",
-      "measurements": "9 x 6.5 x 2 in",
-      "description": "Brown pebbled leather, adjustable strap.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "f75ece8566b136eb",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leather_handbag_by_Les_cuirs_d%27Agathe_%28DSC07738%29.jpg/960px-Leather_handbag_by_Les_cuirs_d%27Agathe_%28DSC07738%29.jpg"
-      ],
-      "credit": {
-        "by": "Trougnouf (Benoit Brummer)",
-        "license": "CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg"
-      },
-      "ship_price": 49.0
-    },
-    {
-      "id": "AT-0008",
-      "title": "Field guide set (4 hardcovers)",
-      "category": "Books",
-      "store": "Mill Pond Thrift",
-      "town": "Rye",
-      "condition": "Good",
-      "flaws": "Dust jackets have edge wear",
-      "measurements": "Each about 8 x 5 in",
-      "description": "Birds, trees, wildflowers and mushrooms. No library stamps.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "a3bf843cbbd102d5",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Peterson_Field_Guide_to_Birds.jpg/960px-Peterson_Field_Guide_to_Birds.jpg"
-      ],
-      "credit": {
-        "by": "Grungaloo",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Peterson_Field_Guide_to_Birds.jpg"
-      },
-      "ship_price": 14.0
-    },
-    {
-      "id": "AT-0009",
-      "title": "Vintage Corningware Blue Cornflower casserole",
-      "category": "Kitchen",
-      "store": "Harbor Lane Thrift",
-      "town": "Larchmont",
-      "condition": "Very good",
-      "flaws": "Lid has light scratches",
-      "measurements": "1.5 qt",
-      "description": "Classic Blue Cornflower pattern with glass lid.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "b934f6231bdc5143",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Corningware_casserole_dishes.jpg/960px-Corningware_casserole_dishes.jpg"
-      ],
-      "credit": {
-        "by": "Splarka",
-        "license": "Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Corningware_casserole_dishes.jpg"
-      },
-      "ship_price": 21.0
-    },
-    {
-      "id": "AT-0010",
-      "title": "Patagonia Synchilla fleece pullover (L)",
-      "category": "Clothing",
-      "store": "Purchase Street Finds",
-      "town": "Port Chester",
-      "condition": "Good",
-      "flaws": "Light pilling at cuffs",
-      "measurements": "Pit to pit 24 in",
-      "description": "Snap-T style in navy and teal.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "8eac25749e4f17a7",
-      "example": true,
-      "photos": [],
-      "ship_price": 44.0
-    },
-    {
-      "id": "AT-0011",
-      "title": "Danish teak serving tray",
-      "category": "Home decor",
-      "store": "Weaver Hall Exchange",
-      "town": "New Rochelle",
-      "condition": "Very good",
-      "flaws": "Small water ring near one handle",
-      "measurements": "18 x 12 in",
-      "description": "Mid-century teak with brass handles.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "9e05edcb1168caa7",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Wooden_Tray.jpg/960px-Wooden_Tray.jpg"
-      ],
-      "credit": {
-        "by": "Nabunje Leticia",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Wooden_Tray.jpg"
-      },
-      "ship_price": 39.5
-    },
-    {
-      "id": "AT-0012",
-      "title": "Polaroid SX-70 Land Camera",
-      "category": "Electronics",
-      "store": "Purchase Street Finds",
-      "town": "Port Chester",
-      "condition": "Untested",
-      "flaws": "Bellows intact; untested with film",
-      "measurements": "Folded 7 x 4 x 1 in",
-      "description": "Leather and chrome. Sold as untested.",
-      "payment_link": "",
-      "status": "sold",
-      "sold_hash": "47ae60ef22811f25",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Polaroid_SX-70_%284462345243%29.jpg/960px-Polaroid_SX-70_%284462345243%29.jpg"
-      ],
-      "credit": {
-        "by": "Thomas Backa",
-        "license": "CC0",
-        "page": "https://commons.wikimedia.org/wiki/File:Polaroid_SX-70_(4462345243).jpg"
-      },
-      "ship_price": 119.0
-    },
-    {
-      "id": "AT-0013",
-      "title": "Vera Bradley quilted tote",
-      "category": "Accessories",
-      "store": "Chatsworth Attic",
-      "town": "Scarsdale",
-      "condition": "Good",
-      "flaws": "Light wear on straps",
-      "measurements": "15 x 11 in",
-      "description": "Retired floral pattern.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "805081c871824d4b",
-      "example": true,
-      "photos": [
-        "https://upload.wikimedia.org/wikipedia/commons/8/89/Totebag.jpg"
-      ],
-      "credit": {
-        "by": "Duphyc",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Totebag.jpg"
-      },
-      "ship_price": 16.0
-    },
-    {
-      "id": "AT-0014",
-      "title": "Fiesta ware dinner plates (set of 4)",
-      "category": "Kitchen",
-      "store": "Grove Street Exchange",
-      "town": "White Plains",
-      "condition": "Good",
-      "flaws": "Light utensil marks",
-      "measurements": "10.5 in",
-      "description": "Mixed colors: turquoise, cobalt, yellow, red.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "19a2f5ce93772eb4",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Fiesta_Classic_Set_in_Meadow.jpg/960px-Fiesta_Classic_Set_in_Meadow.jpg"
-      ],
-      "credit": {
-        "by": "The Marmot",
-        "license": "CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Fiesta_Classic_Set_in_Meadow.jpg"
-      },
-      "ship_price": 36.5
-    },
-    {
-      "id": "AT-0015",
-      "title": "L.L.Bean Bean Boots (women's 8)",
-      "category": "Clothing",
-      "store": "Post Road Consignment",
-      "town": "Mamaroneck",
-      "condition": "Good",
-      "flaws": "Rubber scuffs; laces replaced",
-      "measurements": "Size 8 women's",
-      "description": "Classic 8-inch boots, leather uppers.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "3731f8bb19e318d9",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/BeanBoots.jpg/960px-BeanBoots.jpg"
-      ],
-      "credit": {
-        "by": "Tom Fish",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:BeanBoots.jpg"
-      },
-      "ship_price": 62.5
-    },
-    {
-      "id": "AT-0016",
-      "title": "Brass candlesticks (pair)",
-      "category": "Home decor",
-      "store": "Mill Pond Thrift",
-      "town": "Rye",
-      "condition": "Good",
-      "flaws": "Patina; one has small dent at base",
-      "measurements": "9 in tall",
-      "description": "Solid brass, felted bottoms.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "bb3df46be81c4b9d",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Carnegie_Museum_of_Art_-_candlesticks_5a.JPG/960px-Carnegie_Museum_of_Art_-_candlesticks_5a.JPG"
-      ],
-      "credit": {
-        "by": "Piotrus",
-        "license": "CC BY-SA 3.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Carnegie_Museum_of_Art_-_candlesticks_5a.JPG"
-      },
-      "ship_price": 25.5
-    },
-    {
-      "id": "AT-0017",
-      "title": "Hand-thrown studio pottery vase",
-      "category": "Home decor",
-      "store": "Harbor Lane Thrift",
-      "town": "Larchmont",
-      "condition": "Very good",
-      "flaws": "None we could find",
-      "measurements": "10 in tall",
-      "description": "Signed on base. Speckled celadon glaze.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "c538711e5ac31ae4",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Ceramic_vase_%282024-02-06%29_01.jpg/960px-Ceramic_vase_%282024-02-06%29_01.jpg"
-      ],
-      "credit": {
-        "by": "Vyacheslav Kirillin",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Ceramic_vase_(2024-02-06)_01.jpg"
-      },
-      "ship_price": 20.0
-    },
-    {
-      "id": "AT-0018",
-      "title": "Nintendo Game Boy Color (teal)",
-      "category": "Electronics",
-      "store": "Grove Street Exchange",
-      "town": "White Plains",
-      "condition": "Good",
-      "flaws": "Screen lens scratched; battery cover present",
-      "measurements": "Standard",
-      "description": "Tested: powers on, plays.",
-      "payment_link": "",
-      "status": "sold",
-      "sold_hash": "56e999140028009c",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Nintendo-Game-Boy-Color-FL.jpg/960px-Nintendo-Game-Boy-Color-FL.jpg"
-      ],
-      "credit": {
-        "by": "Evan-Amos",
-        "license": "Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Game-Boy-Color-FL.jpg"
-      },
-      "ship_price": 61.0
-    },
-    {
-      "id": "AT-0019",
-      "title": "Wool tartan blanket",
-      "category": "Home decor",
-      "store": "Chatsworth Attic",
-      "town": "Scarsdale",
-      "condition": "Very good",
-      "flaws": "One small moth hole on edge",
-      "measurements": "60 x 70 in",
-      "description": "Red and green tartan, fringed edges.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "4f82b42c5823610a",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Blanket_%28AM_2007.16.1-2%29.jpg/960px-Blanket_%28AM_2007.16.1-2%29.jpg"
-      ],
-      "credit": {
-        "by": "Auckland Museum",
-        "license": "CC BY 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Blanket_(AM_2007.16.1-2).jpg"
-      },
-      "ship_price": 35.5
-    },
-    {
-      "id": "AT-0020",
-      "title": "Cast iron skillet #8",
-      "category": "Kitchen",
-      "store": "Brook Hill Resale",
-      "town": "Harrison",
-      "condition": "Good",
-      "flaws": "Seasoning uneven; no cracks",
-      "measurements": "10.5 in",
-      "description": "Smooth cooking surface; ready to re-season.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "2b18d8c8a621329d",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Griswold_cast_iron_skillet.jpg/960px-Griswold_cast_iron_skillet.jpg"
-      ],
-      "credit": {
-        "by": "NMorales (WMF)",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Griswold_cast_iron_skillet.jpg"
-      },
-      "ship_price": 31.5
-    },
-    {
-      "id": "AT-0021",
-      "title": "First-edition cookbook (1961)",
-      "category": "Books",
-      "store": "Mill Pond Thrift",
-      "town": "Rye",
-      "condition": "Fair",
-      "flaws": "Spine faded; pages tanned",
-      "measurements": "9 x 6 in",
-      "description": "Hardcover, no dust jacket.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "2514d6b84b631bb7",
-      "example": true,
-      "photos": [
-        "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cooking_For_the_Freezer_by_Myra_Waldo.jpg"
-      ],
-      "credit": {
-        "by": "Bill Hughes",
-        "license": "Public domain",
-        "page": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg"
-      },
-      "ship_price": null
-    },
-    {
-      "id": "AT-0022",
-      "title": "Ralph Lauren cable-knit cotton sweater (M)",
-      "category": "Clothing",
-      "store": "Purchase Street Finds",
-      "town": "Port Chester",
-      "condition": "Very good",
-      "flaws": "None we could find",
-      "measurements": "Pit to pit 21 in",
-      "description": "Cream cable knit, embroidered pony.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "1077c75183c72b47",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg/960px-Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg"
-      ],
-      "credit": {
-        "by": "Acabashi",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Epping_Foresters_Cricket_Club_Jersey_cable_knit_cricket_pullover.jpg"
-      },
-      "ship_price": 35.5
-    },
-    {
-      "id": "AT-0023",
-      "title": "Glass hurricane lamp",
-      "category": "Home decor",
-      "store": "Grove Street Exchange",
-      "town": "White Plains",
-      "condition": "Good",
-      "flaws": "Chimney has small chip at rim",
-      "measurements": "16 in tall",
-      "description": "Clear glass on wooden base.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "d13cfb67883a93a7",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/WLA_nyhistorical_1894_hurricane_lamp.jpg/960px-WLA_nyhistorical_1894_hurricane_lamp.jpg"
-      ],
-      "credit": {
-        "by": "the_adverse_possessors",
-        "license": "CC BY 2.5",
-        "page": "https://commons.wikimedia.org/wiki/File:WLA_nyhistorical_1894_hurricane_lamp.jpg"
-      },
-      "ship_price": null
-    },
-    {
-      "id": "AT-0024",
-      "title": "Dooney & Bourke leather wallet",
-      "category": "Accessories",
-      "store": "Chatsworth Attic",
-      "town": "Scarsdale",
-      "condition": "Very good",
-      "flaws": "Light wear on corners",
-      "measurements": "7.5 x 4 in",
-      "description": "British tan leather, zip coin pocket.",
-      "payment_link": "",
-      "status": "listed",
-      "sold_hash": "449d418824641b03",
-      "example": true,
-      "photos": [
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Leather_bi-fold_wallet_by_Eugene_Pik_%282021%29_04.jpg/960px-Leather_bi-fold_wallet_by_Eugene_Pik_%282021%29_04.jpg"
-      ],
-      "credit": {
-        "by": "Eugenepik",
-        "license": "CC BY-SA 4.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Leather_bi-fold_wallet_by_Eugene_Pik_(2021)_04.jpg"
-      },
-      "ship_price": 27.0
-    },
-    {
       "id": "AT-0102",
       "title": "Lauren Ralph Lauren Boys Black Dress Pants 14R 27W Flat Front Suit Separates",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "A few small whitish spots on the front of one leg (close-up in photos).",
@@ -714,7 +57,7 @@ window.ANYTHRIFT = {
       "id": "AT-0103",
       "title": "Vineyard Vines Boys Whale Shirt Medium 12-14 Blue White Gingham Button Down",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
@@ -738,7 +81,7 @@ window.ANYTHRIFT = {
       "id": "AT-0101",
       "title": "Cincinnati Open Tennis T-Shirt Small White Tennis Ball Guy Ohio Ahead NWT",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "New with tags",
       "flaws": "",
@@ -759,7 +102,7 @@ window.ANYTHRIFT = {
       "id": "AT-0104",
       "title": "Billabong Carter Stretch Chino Pants Boys Size 24 Black",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
@@ -780,7 +123,7 @@ window.ANYTHRIFT = {
       "id": "AT-0105",
       "title": "Reebok LaDainian Tomlinson #21 NY Jets Jersey Kids M (5-6)",
       "category": "Collectibles",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
@@ -801,7 +144,7 @@ window.ANYTHRIFT = {
       "id": "AT-0106",
       "title": "Nike x KAWS Brooklyn Nets City Edition Hoodie Dark Grey Mens M (NWT)",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "New with tags",
       "flaws": "",
@@ -825,7 +168,7 @@ window.ANYTHRIFT = {
       "id": "AT-0107",
       "title": "Nike Sportswear Tech Fleece Full Zip Hoodie Boys M Black",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
@@ -849,7 +192,7 @@ window.ANYTHRIFT = {
       "id": "AT-0108",
       "title": "Robert Graham Boys Button Down Shirt M (10-12) Blue Medallion",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "One small light-brown spot on the front near the placket",
@@ -874,7 +217,7 @@ window.ANYTHRIFT = {
       "id": "AT-0109",
       "title": "UCLA Bruins Hoodie Adult S Navy Script Logo (Bruin Basic Threads)",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
@@ -897,7 +240,7 @@ window.ANYTHRIFT = {
       "id": "AT-0110",
       "title": "Carhartt Built To Last Hoodie Men's S Relaxed Fit Cream Back Circle Logo",
       "category": "Clothing",
-      "store": "examplestore1",
+      "store": "Demo shop",
       "town": "Mamaroneck",
       "condition": "Pre-owned",
       "flaws": "",
