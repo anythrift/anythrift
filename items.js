@@ -43,6 +43,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "d9d4cde9c4ce1264",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0102-1.jpg",
@@ -51,7 +52,7 @@ window.ANYTHRIFT = {
         "photo-AT-0102-4.jpg",
         "photo-AT-0102-5.jpg"
       ],
-      "ship_price": 11.0
+      "ship_price": 11.99
     },
     {
       "id": "AT-0103",
@@ -66,6 +67,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "8fdb9189c92a79a4",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0103-1.jpg",
@@ -75,7 +77,7 @@ window.ANYTHRIFT = {
         "photo-AT-0103-5.jpg",
         "photo-AT-0103-6.jpg"
       ],
-      "ship_price": 13.0
+      "ship_price": 13.99
     },
     {
       "id": "AT-0101",
@@ -90,13 +92,14 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "fdefeb10d370f563",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0101-1.jpg",
         "photo-AT-0101-2.jpg",
         "photo-AT-0101-3.jpg"
       ],
-      "ship_price": 11.0
+      "ship_price": 11.99
     },
     {
       "id": "AT-0104",
@@ -111,13 +114,14 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "6e288fcf3d9f8e12",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0104-1.jpg",
         "photo-AT-0104-2.jpg",
         "photo-AT-0104-3.jpg"
       ],
-      "ship_price": 7.72
+      "ship_price": 7.99
     },
     {
       "id": "AT-0105",
@@ -132,13 +136,14 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "cf0070caa49edee9",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0105-1.jpg",
         "photo-AT-0105-2.jpg",
         "photo-AT-0105-3.jpg"
       ],
-      "ship_price": 12.0
+      "ship_price": 12.99
     },
     {
       "id": "AT-0106",
@@ -153,6 +158,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "de034b4cf3ef535a",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0106-1.jpg",
@@ -162,7 +168,7 @@ window.ANYTHRIFT = {
         "photo-AT-0106-5.jpg",
         "photo-AT-0106-6.jpg"
       ],
-      "ship_price": 36.5
+      "ship_price": 36.99
     },
     {
       "id": "AT-0107",
@@ -177,6 +183,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "sold",
       "sold_hash": "0f5181b50246abed",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0107-1.jpg",
@@ -186,7 +193,7 @@ window.ANYTHRIFT = {
         "photo-AT-0107-5.jpg",
         "photo-AT-0107-6.jpg"
       ],
-      "ship_price": 22.5
+      "ship_price": 22.99
     },
     {
       "id": "AT-0108",
@@ -201,6 +208,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "b9380c5150877c3d",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0108-1.jpg",
@@ -211,7 +219,7 @@ window.ANYTHRIFT = {
         "photo-AT-0108-6.jpg",
         "photo-AT-0108-7.jpg"
       ],
-      "ship_price": 12.0
+      "ship_price": 12.99
     },
     {
       "id": "AT-0109",
@@ -226,6 +234,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "live",
       "sold_hash": "27e731cf4560f171",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0109-1.jpg",
@@ -234,7 +243,7 @@ window.ANYTHRIFT = {
         "photo-AT-0109-4.jpg",
         "photo-AT-0109-5.jpg"
       ],
-      "ship_price": 11.5
+      "ship_price": 11.99
     },
     {
       "id": "AT-0110",
@@ -249,6 +258,7 @@ window.ANYTHRIFT = {
       "payment_link": "",
       "status": "sold",
       "sold_hash": "03dd6a6d4a890224",
+      "designer": false,
       "example": true,
       "photos": [
         "photo-AT-0110-1.jpg",
@@ -256,7 +266,7 @@ window.ANYTHRIFT = {
         "photo-AT-0110-3.jpg",
         "photo-AT-0110-4.jpg"
       ],
-      "ship_price": 14.0
+      "ship_price": 14.99
     }
   ]
 };

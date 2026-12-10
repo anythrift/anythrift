@@ -56,7 +56,16 @@ function boot() {
 
   /* ---------- shop page ---------- */
   var grid = $("#grid");
-  if (grid) {
+  var designerMode = grid && grid.getAttribute("data-mode") === "designer";
+  if (grid && designerMode) {
+    var dz = D.items.filter(function (i) { return i.designer && i.status !== "removed"; });
+    dz.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
+    grid.innerHTML = dz.length ? dz.map(cardHtml).join("") :
+      '<div class="dz-empty"><p class="dz-empty-head">The first pieces are on their way.</p>' +
+      "<p>We're starting with a few Westchester designer and vintage boutiques. Their pieces appear here as soon as they're checked and photographed.</p>" +
+      '<p class="fine">Own a boutique? <a href="' + page("for-stores.html") + '">See how it works for shops</a>.</p></div>';
+    fire("shop");
+  } else if (grid) {
     var q = $("#q"), sort = $("#sort"), count = $("#count"), chips = $("#chips"), current = "";
     var shopId = new URLSearchParams(location.search).get("store") || "";
     var shopF = shopId && (D.stores || []).filter(function (s) { return s.id === shopId; })[0];
@@ -71,7 +80,7 @@ function boot() {
       return '<button type="button" class="chip-btn" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
     })).join("");
     var st = $("#stat-items"), ss = $("#stat-shops");
-    if (st) st.textContent = D.items.filter(function (i) { return i.status !== "removed" && i.status !== "sold"; }).length;
+    if (st) st.textContent = D.items.filter(function (i) { return i.status !== "removed" && i.status !== "sold" && !i.designer; }).length;
     if (ss) {
       var realShops = (D.stores || []).filter(function (s) { return !s.example && D.items.some(function (i) { return i.store === s.name && i.status !== "removed"; }); }).length;
       if (realShops) ss.textContent = realShops; else ss.parentNode.style.display = "none";   // no shops counter until real shops exist
@@ -80,7 +89,7 @@ function boot() {
     var render = function () {
       var term = q.value.trim().toLowerCase();
       var list = D.items.filter(function (i) {
-        if (i.status === "removed") return false;
+        if (i.status === "removed" || i.designer) return false;   // designer pieces live on designer.html
         if (shopF && i.store !== shopF.name) return false;
         if (current && i.category !== current) return false;
         if (!term) return true;
@@ -229,20 +238,31 @@ function boot() {
             (canShip
               ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping</small></div>' +
                 '<p class="fine">Shipping and sales tax calculated at checkout.</p>' +
-                '<p class="fine">Ships within 7–9 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>' +
+                (it.designer
+                  ? '<p class="fine">Ships fully insured with adult signature within 2–4 business days. Final sale unless it isn\'t as described, then you get a full refund.</p>'
+                  : '<p class="fine">Ships within 7–9 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>') +
                 buy +
                 '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a></p>'
               : '<span class="pill">In-store only</span><p class="fine">This one isn\'t available for shipping. You can see it in person at the shop below.</p>') +
             '<div class="instore"><strong>' + PIN + "Also at " + esc(it.store) + ", " + esc(it.town) + '</strong>' +
             '<p class="fine">Live nearby? Go see it in person and pay the shop directly at the register.</p></div>' +
           "</div>";
+      var dzSpecs = "", dzStd = "";
+      if (it.designer) {
+        var sp = it.specs || {}, labels = [["brand", "Brand"], ["model", "Model"], ["size", "Size"], ["inclusions", "Comes with"]];
+        dzSpecs = labels.filter(function (l) { return sp[l[0]]; }).map(function (l) { return "<dt>" + l[1] + "</dt><dd>" + esc(sp[l[0]]) + "</dd>"; }).join("");
+        dzStd = '<aside class="care-label small" aria-label="Designer standards"><ul>' +
+          "<li><strong>Authenticity checked</strong> by the boutique's experts and our photo checklist.</li>" +
+          "<li><strong>Insured, signed for,</strong> ships in 2–4 business days.</li>" +
+          "<li><strong>Final sale.</strong> Full refund if it isn't as described.</li></ul></aside>";
+      }
       box.innerHTML =
-        '<p class="back"><a href="' + page("index.html") + '">← Back to the shop</a></p>' +
+        '<p class="back"><a href="' + page(it.designer ? "designer.html" : "index.html") + '">← Back to ' + (it.designer ? "anythrift designer" : "the shop") + '</a></p>' +
         '<div class="item"><div class="gallery">' + gallery(it) + "</div>" +
         '<div class="info"><span class="cat">' + esc(it.category) + "</span><h1>" + esc(it.title) + "</h1>" + tag +
-          '<dl class="specs"><dt>Condition</dt><dd>' + esc(it.condition) + "</dd>" +
+          dzStd + '<dl class="specs">' + dzSpecs + '<dt>Condition</dt><dd>' + esc(it.condition) + "</dd>" +
           "<dt>Flaws</dt><dd>" + esc(it.flaws || "None we could find") + "</dd>" +
-          "<dt>Size</dt><dd>" + esc(it.measurements) + "</dd>" +
+          "<dt>" + (it.designer ? "Measurements" : "Size") + "</dt><dd>" + esc(it.measurements) + "</dd>" +
           "<dt>Item #</dt><dd>" + esc(it.id) + "</dd></dl>" +
           '<p class="desc">' + esc(it.description) + "</p></div></div>";
       box.setAttribute("data-shown", it.id);
