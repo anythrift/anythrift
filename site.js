@@ -74,13 +74,15 @@ function boot() {
         specs: { brand: brand, model: model, size: size, inclusions: inc } };
     };
     D.items = D.items.concat([
-      ex("RV-EX1", "", "Home", "Studio glass", "Hand-blown ruby vase with black cane stripes", 340, "Excellent", "",
-        "9 in tall, 7 in wide", "", "A few faint surface marks on the base, shown in photos.",
-        "An example listing using a photo from our own shelf. A real listing shows the boutique's photos of every side, the base, any signature, and every flaw.", ["rv-vase.jpg"]),
-      ex("RV-EX2", "", "Home", "American folk", "Chip-carved bellows with brass-studded suede", 185, "Very good", "",
-        "19 in long", "", "Light wear to the suede, as expected for its age.", "An example listing. Hand-carved eight-point star, brass tacks, original leather.", ["rv-bellows.jpg"]),
-      ex("RV-EX3", "", "Home", "Hand-knotted", "Persian runner in madder and indigo", 1450, "Very good", "",
-        "2 ft 8 in x 10 ft", "", "Even wear to the pile, no repairs found.", "An example listing. Wool pile, natural dyes, rosette and stepped-diamond borders.", ["rv-rug.jpg"])
+      ex("RV-EX1", "bag", "Bags", "Example house", "Quilted lambskin shoulder bag, 1990s", 2560, "Excellent", "Medium",
+        "10 x 6.5 x 3 in; strap drop 9 in", "Dust bag, authenticity card", "Light rubbing on two base corners and faint hairline marks on the clasp, shown in photos.",
+        "An example listing. A real one shows the boutique's own photos of the front, back, base, interior, serial or date code, hardware and every flaw."),
+      ex("RV-EX2", "scarf", "Accessories", "Example house", "Silk twill scarf, 90 cm", 345, "Pristine", "90 x 90 cm",
+        "35.4 x 35.4 in", "Original box", "None we could find.", "An example listing. Hand-rolled edges, original care label."),
+      ex("RV-EX3", "bracelet", "Jewelry", "Example house", "Gold-tone link bracelet, 1980s", 480, "Very good", "Fits a 6.5 to 7 in wrist",
+        "7.25 in long; links 0.4 in wide", "Pouch", "Light surface scratches on the clasp from normal wear.", "An example listing. Hallmarks and clasp are photographed close up."),
+      ex("RV-EX4", "loafer", "Shoes", "Example house", "Calfskin penny loafers", 420, "Excellent", "EU 38 (US 8)",
+        "Insole 9.6 in", "Dust bags", "Light wear on the soles; uppers clean.", "An example listing. Soles, insoles and size stamp are photographed.")
     ]);
   }
   var rvMoney = function (n) {
@@ -106,7 +108,7 @@ function boot() {
       '<span class="rv-price">' + price + '</span><span class="rv-from">' + esc(i.store) + "</span></a>";
   }
   var RV_HEAD = function () {
-    return '<div class="wrap"><a class="rv-mark" href="' + page("reserve.html") + '"><svg class="rv-seal mini" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rvring2" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="12.5" letter-spacing="3.4" fill="currentColor" font-family="Inter,system-ui,sans-serif" font-weight="600"><textPath href="#rvring2">ANYTHRIFT RESERVE · WESTCHESTER · CHECKED · VINTAGE ·</textPath></text><path d="M70 132 C70 92 78 66 100 66 C122 66 130 92 130 132" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M98 132 V100 H110 a9 9 0 0 1 0 18 H98 M108 118 L120 132" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="a">anythrift</span><span class="r">Reserve</span></a>' +
+    return '<div class="wrap"><a class="rv-mark" href="' + page("reserve.html") + '"><svg class="rv-seal mini" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rvring2" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="11.5" letter-spacing="2.1" fill="currentColor" font-family="Inter,system-ui,sans-serif" font-weight="600"><textPath href="#rvring2">ANYTHRIFT RESERVE · WESTCHESTER · CHECKED · VINTAGE ·</textPath></text><path d="M70 132 C70 92 78 66 100 66 C122 66 130 92 130 132" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M98 132 V100 H110 a9 9 0 0 1 0 18 H98 M108 118 L120 132" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="a">anythrift</span><span class="r">Reserve</span></a>' +
       '<nav class="rv-nav" aria-label="Reserve"><a href="' + page("reserve.html") + '#pieces">The pieces</a><a href="' + page("reserve.html") + '#boutiques">Boutiques</a>' +
       '<a href="' + page("reserve.html") + '#authenticity">Authenticity</a><a href="' + page("reserve.html") + '#partner">For boutiques</a>' +
       '<a class="out" href="' + page("index.html") + '">anythrift shop</a></nav></div>';
@@ -153,7 +155,7 @@ function boot() {
     var fil = $("#rv-filters"), rvCur = "";
     var rvDraw = function () {
       var list = pool.filter(function (i) { return !rvCur || i.category === rvCur; });
-      var open = (!house && list.some(function (i) { return i.rv_preview; })) ? '<a class="rv-card rv-open" href="#partner"><div class="rv-ph"><svg class="rv-seal mini" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rvring3" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="12.5" letter-spacing="3.4" fill="currentColor" font-family="Inter,system-ui,sans-serif" font-weight="600"><textPath href="#rvring3">ANYTHRIFT RESERVE · WESTCHESTER · CHECKED · VINTAGE ·</textPath></text><path d="M70 132 C70 92 78 66 100 66 C122 66 130 92 130 132" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M98 132 V100 H110 a9 9 0 0 1 0 18 H98 M108 118 L120 132" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your piece here</span><small>Reserved for a founding boutique</small></div><span class="rv-plinth" aria-hidden="true"></span></a>' : "";
+      var open = (!house && list.some(function (i) { return i.rv_preview; })) ? '<a class="rv-card rv-open" href="#partner"><div class="rv-ph"><svg class="rv-seal mini" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rvring3" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="11.5" letter-spacing="2.1" fill="currentColor" font-family="Inter,system-ui,sans-serif" font-weight="600"><textPath href="#rvring3">ANYTHRIFT RESERVE · WESTCHESTER · CHECKED · VINTAGE ·</textPath></text><path d="M70 132 C70 92 78 66 100 66 C122 66 130 92 130 132" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M98 132 V100 H110 a9 9 0 0 1 0 18 H98 M108 118 L120 132" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your piece here</span><small>Reserved for a founding boutique</small></div><span class="rv-plinth" aria-hidden="true"></span></a>' : "";
       rvGrid.innerHTML = list.length ? list.map(rvCard).join("") + open :
         '<p class="rv-note">The first pieces are being photographed at the boutiques. They appear here once each one is checked.</p>';
       fire("shop");
@@ -364,6 +366,15 @@ function boot() {
     }).join("");
     $$("button", list).forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-store")); }); });
     pick(mapStores[0].id);
+  }
+
+  /* ---------- homepage: real finds fanned out like snapshots ---------- */
+  var hf = $("#hero-finds");
+  if (hf) {
+    var picks = D.items.filter(function (i) { return !i.designer && i.status === "live" && (i.photos || []).length; }).slice(0, 3);
+    hf.innerHTML = picks.map(function (i, k) {
+      return '<span class="snap s' + k + '"><img src="' + esc(i.photos[0]) + '" alt=""><b>' + money(i.ship_price) + "</b></span>";
+    }).join("");
   }
 
   /* ---------- the rack: hoodies, jackets & coats on a rail; tap a hanger to read its tag ---------- */
