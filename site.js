@@ -108,7 +108,7 @@ function boot() {
       '<span class="rv-price">' + price + '</span><span class="rv-from">' + esc(i.store) + "</span></a>";
   }
   var RV_HEAD = function () {
-    return '<div class="wrap"><a class="rv-mark" href="' + page("reserve.html") + '"><span class="a">anythrift</span><span class="r">Reserve</span></a>' +
+    return '<div class="wrap"><a class="rv-mark" href="' + page("reserve.html") + '"><svg class="logo rv-logo" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-14 21 22)"><path class="s" d="M13.5 22C9 17 5 12 4 4"/><path class="t" d="M14 10h19a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H14l-8-12z"/><circle class="h" cx="13.5" cy="22" r="2.4"/></g></svg><span class="a">anythrift</span><span class="r">Reserve</span></a>' +
       '<nav class="rv-nav" aria-label="Reserve"><a href="' + page("reserve.html") + '#pieces">The pieces</a><a href="' + page("reserve.html") + '#boutiques">Boutiques</a>' +
       '<a href="' + page("reserve.html") + '#authenticity">Authenticity</a><a href="' + page("reserve.html") + '#partner">For boutiques</a>' +
       '<a class="out" href="' + page("index.html") + '">anythrift shop</a></nav></div>';

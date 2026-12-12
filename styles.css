@@ -354,3 +354,28 @@ body.rv .rv-foot a{color:var(--rv-ink);text-decoration:none}
   .rv-card h3{font-size:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){.rv-ph img{transition:none}}
+
+/* Reserve: anythrift green + tag-gold accents, used sparingly */
+body.rv{--rv-green:#1d5a41;--rv-green-deep:#123a2b;--rv-gold:#e2ad45}
+.rv-top{border-top:3px solid var(--rv-green)}
+.rv-mark{align-items:center}
+.rv-mark .rv-logo{width:26px;height:26px;margin-right:.1rem}
+.rv-mark .rv-logo .h{fill:var(--rv-paper)}
+.rv-mark .a{color:var(--rv-green)}
+.rv-nav a:hover,.rv-nav a:focus-visible,.rv-nav a[aria-current]{border-bottom-color:var(--rv-green)}
+.rv-promises li::before{color:var(--rv-green)}
+.rv-h1 i{color:var(--rv-green)}
+.rv-filters button[aria-pressed="true"]{border-bottom-color:var(--rv-green)}
+.rv-note,.rv-ex{border-left-color:var(--rv-green)}
+.rv-guarantee{border-left:2px solid var(--rv-green)}
+.rv-btn.solid:hover{background:var(--rv-green);border-color:var(--rv-green)}
+.rv-house .rv-link,.rv-back a:hover,.rv-info a:hover,.rv-sec a:hover{color:var(--rv-green)}
+.rv-thumbs button[aria-pressed="true"]{border-color:var(--rv-green)}
+.rv-partner{background:var(--rv-green-deep)}
+.rv-partner .rv-eyebrow{color:var(--rv-gold)}
+.rv-partner .rv-list li{border-top-color:rgba(255,255,255,.14)}
+.rv-partner .rv-btn.solid{background:var(--rv-gold);border-color:var(--rv-gold);color:#1f1606}
+.rv-partner .rv-btn.solid:hover{background:#f0c262;border-color:#f0c262}
+.rv-partner .rv-list li strong{color:#fff}
+.rv-door{border-left:3px solid var(--accent)}
+.rv-door b i{color:var(--accent)}
