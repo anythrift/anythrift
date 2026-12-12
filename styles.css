@@ -465,3 +465,16 @@ body.rv .rv-top{box-shadow:none}
 .chips button,.chip{border-radius:3px}
 .finder,.controls input,.controls select{border-radius:4px}
 .rv-door{border-radius:3px}
+
+/* leaf-leather: the panel takes the colour and faint veins of a dried leaf */
+.rv-leather{background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuMzgiPgo8cGF0aCBkPSJNODAgNjQwIEMxNzAgNDcwIDI1MCAzMzAgNDcwIC00MCIgc3Ryb2tlPSJyZ2JhKDAsMCwwLC4zNSkiIHN0cm9rZS13aWR0aD0iNSIvPgo8cGF0aCBkPSJNODAgNjQwIEMxNzAgNDcwIDI1MCAzMzAgNDcwIC00MCIgc3Ryb2tlPSJyZ2JhKDI1NSwyMjUsMTkwLC4yNSkiIHN0cm9rZS13aWR0aD0iMS42IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjUpIi8+CjxnIHN0cm9rZT0icmdiYSgwLDAsMCwuMjgpIiBzdHJva2Utd2lkdGg9IjIuNCI+CjxwYXRoIGQ9Ik0xNTAgNTIwIEMxMjAgNDcwIDYwIDQ1MCAtMTAgNDU1Ii8+PHBhdGggZD0iTTE5NiA0NDAgQzE2MCAzODAgOTAgMzUwIDEwIDM0NSIvPjxwYXRoIGQ9Ik0yNDIgMzYyIEMyMTUgMzAwIDE1MCAyNTUgNjAgMjQwIi8+PHBhdGggZD0iTTI5MCAyODIgQzI3MCAyMjAgMjE1IDE3MCAxMzAgMTQwIi8+PHBhdGggZD0iTTM0MCAyMDIgQzMyNSAxNTAgMjgwIDk1IDIxMCA1NSIvPjxwYXRoIGQ9Ik0zOTIgMTIyIEMzODUgODAgMzUwIDM1IDMwMCAwIi8+CjxwYXRoIGQ9Ik0xNTAgNTIwIEMyMTAgNTAwIDMwMCA1MjAgMzkwIDU4MCIvPjxwYXRoIGQ9Ik0xOTYgNDQwIEMyNjAgNDIwIDM1MCA0MzAgNDcwIDQ3MCIvPjxwYXRoIGQ9Ik0yNDIgMzYyIEMzMDUgMzQ1IDM5MCAzNDUgNTEwIDM3MCIvPjxwYXRoIGQ9Ik0yOTAgMjgyIEMzNTAgMjY4IDQzMCAyNjUgNTIwIDI4MCIvPjxwYXRoIGQ9Ik0zNDAgMjAyIEMzOTUgMTkwIDQ2MCAxOTAgNTIwIDE5NSIvPjxwYXRoIGQ9Ik0zOTIgMTIyIEM0MzAgMTE1IDQ4MCAxMTUgNTIwIDEyMCIvPgo8L2c+CjxnIHN0cm9rZT0icmdiYSgwLDAsMCwuMTQpIiBzdHJva2Utd2lkdGg9IjEuMSI+CjxwYXRoIGQ9Ik0xNDAgNDkwIEMxMTAgNDgwIDkwIDUwMCA3MCA1MjAiLz48cGF0aCBkPSJNMTc1IDQyMCBDMTQwIDQwNSAxMTUgNDIwIDk1IDQ0MCIvPjxwYXRoIGQ9Ik0yMjUgMzQwIEMxOTUgMzIwIDE2NSAzMzAgMTQwIDM1MCIvPjxwYXRoIGQ9Ik0yNzAgMjYyIEMyNDUgMjQwIDIxMCAyNDUgMTkwIDI2MCIvPjxwYXRoIGQ9Ik0zMjAgMTg1IEMzMDAgMTY1IDI3MCAxNjUgMjUwIDE4MCIvPgo8cGF0aCBkPSJNMjMwIDQ3MCBDMjUwIDQ1MCAyODAgNDUwIDMwMCA0NzAiLz48cGF0aCBkPSJNMjkwIDM5NSBDMzE1IDM3NSAzNTAgMzgwIDM3MCA0MDAiLz48cGF0aCBkPSJNMzMwIDMyMCBDMzU1IDMwMCAzOTAgMzAwIDQxMCAzMjAiLz48cGF0aCBkPSJNMzgwIDI0MCBDNDAwIDIyMiA0MzAgMjI1IDQ1MCAyNDAiLz4KPC9nPjwvZz48L3N2Zz4K) -55% 60%/170% auto no-repeat,radial-gradient(120% 90% at 30% 20%,#86503a 0,#663628 45%,#43241a 100%)}
+/* the old survey map */
+.rv-oldmap{margin:0 0 1.8rem;padding:10px;background:#e9d9b3;box-shadow:0 24px 44px -30px rgba(60,40,20,.6),0 0 0 1px rgba(74,56,38,.15)}
+.rv-oldmap svg{display:block;width:100%;height:auto}
+.rv-oldmap figcaption{margin-top:.5rem;font-size:.78rem;color:var(--rv-muted)}
+.rv-wax{cursor:pointer}.rv-wax:hover circle:first-child{fill:#8a3626}
+
+.rv-mapwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+.rv-mapwrap .rv-oldmap{margin:0}
+.rv-mapwrap .rv-houses{grid-template-columns:1fr}
+@media (max-width:820px){.rv-mapwrap{grid-template-columns:1fr}}
