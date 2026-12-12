@@ -446,3 +446,10 @@ body.rv{--rv-chestnut:#5b3022;--rv-honey:#b9852f}
 @media (max-width:820px){.rv-nav{flex-wrap:wrap;overflow:visible;gap:.2rem 1.1rem}.rv-nav a{white-space:normal}.hero-finds{height:180px}}
 .hero-finds{height:262px}
 @media (max-width:820px){.top nav{overflow:visible}.top nav ul{flex-wrap:wrap;white-space:normal}.hero-finds{height:205px}}
+
+/* the founder's hand-drawn AR seal (traced from his drawing) */
+.rv-seal{height:auto;width:96px}
+.rv-seal.mini{width:30px;height:auto}
+.rv-door-seal{height:auto;width:46px}
+.rv-open .rv-seal.mini{width:58px;height:auto}
+.rv-emboss{width:54%}
