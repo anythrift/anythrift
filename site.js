@@ -54,18 +54,174 @@ function boot() {
   }
   window.AT_SITE.cardHtml = cardHtml;
 
+  /* ---------- anythrift Reserve (designer & vintage): its own look, never mixed with the thrift shop ---------- */
+  var RV_MAIL = "anythrift.contact@gmail.com";
+  var ART = {
+    bag: '<path d="M14 30h36l-3 22H17z"/><path d="M14 30l3-4h30l3 4"/><path d="M24 26c0-9 3.5-13 8-13s8 4 8 13"/><path d="M15 36h34" opacity=".45"/><rect x="29" y="34" width="6" height="4.5" rx="1"/>',
+    scarf: '<path d="M14 14h36v36H14z"/><path d="M19 19h26v26H19z" opacity=".5"/><circle cx="32" cy="32" r="7"/><path d="M14 50l-3 6M50 50l3 6M14 14l-3-6M50 14l3-6" opacity=".5"/>',
+    bracelet: '<ellipse cx="32" cy="34" rx="17" ry="12"/><ellipse cx="32" cy="34" rx="12.5" ry="8" opacity=".5"/><path d="M17 31c2-3 4-5 6-6M41 25c2 1 4 3 6 6M20 41c2 2 5 3 8 4M36 45c3-1 6-2 8-4" />',
+    loafer: '<path d="M10 42c0-5 4-8 9-9l10-2c4-1 7-6 12-6 6 0 9 4 11 8 2 3 3 6 3 9v2H10z"/><path d="M10 44h45"/><path d="M27 31c3 3 9 3 13 0" opacity=".6"/><path d="M29 35h9" opacity=".6"/>'
+  };
+  var rvReal = D.items.some(function (i) { return i.designer && i.status !== "removed"; });
+  if (!D.live && !rvReal) {
+    // Preview only: example listings show a boutique what Reserve looks like. They vanish once a real designer piece exists or the site goes live.
+    D.stores = (D.stores || []).concat([{ id: "RVX", name: "Example boutique", town: "Westchester County", kind: "Designer & vintage consignment",
+      hours: "By appointment through the boutique", boutique: true, example: true, instagram: "",
+      blurb: "This is a preview of a boutique's page on Reserve. Each partner boutique gets one like it: its name at the top, a few words in its own voice, a link to its Instagram, and only its own pieces below." }]);
+    var ex = function (id, art, cat, brand, model, price, grade, size, meas, inc, flaws, desc) {
+      return { id: id, rv_art: art, category: cat, title: model, designer: true, example: true, rv_preview: true, ship_price: price,
+        condition: grade, flaws: flaws, measurements: meas, description: desc, store: "Example boutique", town: "Westchester County", photos: [],
+        specs: { brand: brand, model: model, size: size, inclusions: inc } };
+    };
+    D.items = D.items.concat([
+      ex("RV-EX1", "bag", "Bags", "Example house", "Quilted lambskin shoulder bag, 1990s", 2560, "Excellent", "Medium",
+        "10 x 6.5 x 3 in; strap drop 9 in", "Dust bag, authenticity card", "Light rubbing on two base corners and faint hairline marks on the clasp, shown in photos.",
+        "An example listing. A real one shows the boutique's own photos of the front, back, base, interior, serial or date code, hardware and every flaw."),
+      ex("RV-EX2", "scarf", "Accessories", "Example house", "Silk twill scarf, 90 cm", 345, "Pristine", "90 x 90 cm",
+        "35.4 x 35.4 in", "Original box", "None we could find.", "An example listing. Hand-rolled edges, original care label."),
+      ex("RV-EX3", "bracelet", "Jewelry", "Example house", "Gold-tone link bracelet", 480, "Very good", "Fits a 6.5 to 7 in wrist",
+        "7.25 in long; links 0.4 in wide", "Pouch", "Light surface scratches on the clasp from normal wear.", "An example listing. Hallmarks and clasp are photographed close up."),
+      ex("RV-EX4", "loafer", "Shoes", "Example house", "Calfskin penny loafers", 420, "Excellent", "EU 38 (US 8)",
+        "Insole 9.6 in", "Dust bags", "Light wear on the soles; uppers clean.", "An example listing. Soles, insoles and size stamp are photographed.")
+    ]);
+  }
+  var rvMoney = function (n) {
+    n = Number(n);
+    return "$" + (n % 1 === 0 ? n.toLocaleString("en-US") : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  };
+  var rvHref = function (i) { return i.rv_preview ? page("item.html") + "#" + encodeURIComponent(i.id) : page("item-" + i.id + ".html"); };
+  var rvStore = function (name) { return (D.stores || []).filter(function (s) { return s.name === name; })[0]; };
+  var rvName = function (i) { return (i.specs && i.specs.model) || i.title; };
+  var rvTints = ["", " t2", " t3", " t4"];
+  function rvPh(i, src, flag, n) {
+    var sold = i.status === "sold";
+    var inner = src ? '<img src="' + esc(src) + '" alt="' + esc(rvName(i)) + (sold ? " (sold)" : "") + '" loading="lazy">'
+      : '<svg viewBox="0 0 64 64" role="img" aria-label="Illustration: ' + esc(rvName(i)) + '">' + (ART[i.rv_art] || ART.bag) + "</svg>";
+    return '<div class="rv-ph' + rvTints[(n || 0) % 4] + (sold ? " is-sold" : "") + '">' + inner + (flag || "") + "</div>";
+  }
+  function rvCard(i, n) {
+    var sold = i.status === "sold", held = i.status === "pending";
+    var flag = sold ? '<span class="rv-flag dark">Sold</span>' : held ? '<span class="rv-flag">On hold</span>' : i.example ? '<span class="rv-flag">Example</span>' : "";
+    var price = sold ? "Sold" : held ? "On hold" : i.ship_price != null ? rvMoney(i.ship_price) : "At the boutique";
+    return '<a class="rv-card" href="' + rvHref(i) + '">' + rvPh(i, (i.photos || [])[0], flag, n) +
+      '<span class="rv-brand">' + esc((i.specs && i.specs.brand) || i.category) + "</span><h3>" + esc(rvName(i)) + "</h3>" +
+      '<span class="rv-price">' + price + '</span><span class="rv-from">' + esc(i.store) + "</span></a>";
+  }
+  var RV_HEAD = function () {
+    return '<div class="wrap"><a class="rv-mark" href="' + page("reserve.html") + '"><span class="a">anythrift</span><span class="r">Reserve</span></a>' +
+      '<nav class="rv-nav" aria-label="Reserve"><a href="' + page("reserve.html") + '#pieces">The pieces</a><a href="' + page("reserve.html") + '#boutiques">Boutiques</a>' +
+      '<a href="' + page("reserve.html") + '#authenticity">Authenticity</a><a href="' + page("reserve.html") + '#partner">For boutiques</a>' +
+      '<a class="out" href="' + page("index.html") + '">anythrift shop</a></nav></div>';
+  };
+  var RV_FOOT = function () {
+    return '<div class="wrap"><span>anythrift Reserve · Westchester County, NY</span><nav aria-label="Reserve footer">' +
+      '<a href="' + page("reserve.html") + '#authenticity">Authenticity</a><a href="' + page("returns.html") + '#designer">Returns</a>' +
+      '<a href="mailto:' + RV_MAIL + '">' + RV_MAIL + '</a><a href="' + page("privacy.html") + '">Privacy</a><a href="' + page("about.html") + '">About anythrift</a></nav></div>';
+  };
+  function rvChrome() {
+    document.body.classList.add("rv");
+    var h = $("header.top"); if (h) { h.className = "rv-top"; h.innerHTML = RV_HEAD(); }
+    var f = $("body > footer"); if (f) { f.className = "rv-foot"; f.innerHTML = RV_FOOT(); }
+    var sb = $("#sample-bar");
+    if (sb) sb.innerHTML = '<div class="wrap"><strong>Preview.</strong> <span class="long">anythrift Reserve opens soon. Pieces marked Example show how listings will look.</span><span class="short">Reserve opens soon · examples only</span></div>';
+  }
+  window.AT_SITE.rvCard = rvCard;
+
+  var rvGrid = $("#rv-grid");
+  if (rvGrid) {
+    var bId = new URLSearchParams(location.search).get("b") || "";
+    var house = bId && (D.stores || []).filter(function (s) { return s.id === bId && s.boutique; })[0];
+    var houses = (D.stores || []).filter(function (s) { return s.boutique; });
+    var pool = D.items.filter(function (i) { return i.designer && i.status !== "removed" && (!house || i.store === house.name); });
+    pool.sort(function (a, b) { return (a.status === "sold") - (b.status === "sold") || (a.rv_preview && b.rv_preview ? (a.id > b.id ? 1 : -1) : (a.id < b.id ? 1 : -1)); });
+    if (house) {
+      document.title = (P ? "dev · " : "") + house.name + " · anythrift Reserve";
+      $("#rv-hero").hidden = true;
+      $$(".rv-only-main").forEach(function (n) { n.hidden = true; });
+      var sh = $("#rv-shophead"); sh.hidden = false;
+      sh.innerHTML = '<p class="rv-eyebrow">anythrift Reserve · Boutique' + (house.example ? " · Example" : "") + '</p><h1 class="rv-h1">' + esc(house.name) + "</h1>" +
+        (house.blurb ? '<p class="rv-lede">' + esc(house.blurb) + "</p>" : "") +
+        '<div class="rv-shopmeta"><span>' + esc(house.town) + "</span>" + (house.kind ? "<span>" + esc(house.kind) + "</span>" : "") +
+        (house.hours ? "<span>" + esc(house.hours) + "</span>" : "") +
+        (house.instagram ? '<a href="https://www.instagram.com/' + esc(house.instagram.replace(/^@/, "")) + '/" rel="noopener">@' + esc(house.instagram.replace(/^@/, "")) + "</a>" : "") + "</div>";
+      $("#rv-pieces-title").textContent = "Pieces from " + house.name;
+    }
+    var note = $("#rv-note");
+    if (note && pool.some(function (i) { return i.rv_preview; })) {
+      note.hidden = false;
+      note.textContent = "Preview: these example listings show how a boutique's pieces will appear. Real pieces replace them before Reserve opens.";
+    }
+    var rvCats = pool.map(function (i) { return i.category; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).sort();
+    var fil = $("#rv-filters"), rvCur = "";
+    var rvDraw = function () {
+      var list = pool.filter(function (i) { return !rvCur || i.category === rvCur; });
+      rvGrid.innerHTML = list.length ? list.map(rvCard).join("") :
+        '<p class="rv-note">The first pieces are being photographed at the boutiques. They appear here once each one is checked.</p>';
+      fire("shop");
+    };
+    if (fil && rvCats.length > 1) {
+      fil.innerHTML = ['<button type="button" aria-pressed="true" data-cat="">All</button>'].concat(rvCats.map(function (c) {
+        return '<button type="button" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+      })).join("");
+      $$("button", fil).forEach(function (b) {
+        b.addEventListener("click", function () {
+          rvCur = b.getAttribute("data-cat");
+          $$("button", fil).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          rvDraw();
+        });
+      });
+    }
+    rvDraw();
+    var hb = $("#rv-houses");
+    if (hb && !house) {
+      hb.innerHTML = houses.map(function (s) {
+        var c = D.items.filter(function (i) { return i.designer && i.store === s.name && i.status !== "removed" && i.status !== "sold"; }).length;
+        return '<a class="rv-house" href="' + page("reserve.html") + "?b=" + encodeURIComponent(s.id) + '"><p class="rv-eyebrow">' + esc(s.town) + (s.example ? " · Example" : "") + "</p>" +
+          "<h3>" + esc(s.name) + "</h3><p>" + esc(s.kind || "") + (c ? " · " + c + " piece" + (c === 1 ? "" : "s") : "") + '</p><span class="rv-link">Visit the boutique page</span></a>';
+      }).join("") +
+        '<a class="rv-house open" href="#partner"><p class="rv-eyebrow">By invitation</p><h3>A few more boutiques</h3><p>Reserve stays small on purpose. If you run a Westchester designer or vintage boutique, we would love to talk.</p><span class="rv-link">For boutiques</span></a>';
+    }
+    var exLink = $("#rv-example-link");
+    if (exLink) exLink.hidden = !houses.some(function (s) { return s.id === "RVX"; });
+  }
+
+  function rvItemHtml(it) {
+    var sold = it.status === "sold", held = it.status === "pending";
+    var canShip = it.ship_price != null && !sold && !held;
+    var st = rvStore(it.store), sp = it.specs || {};
+    var shopHref = st && st.boutique ? page("reserve.html") + "?b=" + encodeURIComponent(st.id) : page("reserve.html") + "#pieces";
+    var ph = it.photos || [];
+    var gal = rvPh(it, ph[0], sold ? '<span class="rv-flag dark">Sold</span>' : it.example ? '<span class="rv-flag">Example</span>' : "", 0) +
+      (ph.length > 1 ? '<div class="rv-thumbs">' + ph.slice(0, 8).map(function (s, n) {
+        return '<button type="button" data-src="' + esc(s) + '" aria-pressed="' + (n === 0) + '" aria-label="Photo ' + (n + 1) + '">' + rvPh(it, s, "", n) + "</button>";
+      }).join("") + "</div>" : "");
+    var buy = it.example ? '<span class="rv-btn solid" role="button" aria-disabled="true">Example listing · not for sale</span>'
+      : isLink(it.payment_link) ? '<a class="rv-btn solid" href="' + esc(it.payment_link) + '" rel="noopener">Purchase</a>'
+      : '<span class="rv-btn solid" role="button" aria-disabled="true">Purchasing opens soon</span>';
+    var priceBlock = sold ? '<span class="rv-price">Sold</span><p class="fine">This piece has found a home. <a href="' + shopHref + '">See more from ' + esc(it.store) + "</a>.</p>"
+      : held ? '<span class="rv-price">On hold</span><p class="fine">Someone has just purchased this piece. It is on hold while the boutique sets it aside.</p>'
+      : canShip ? '<span class="rv-price">' + rvMoney(it.ship_price) + "</span>" +
+        '<div class="rv-buy">' + buy + '<a class="rv-btn" href="mailto:' + RV_MAIL + "?subject=" + encodeURIComponent("Question about " + it.id + ": " + rvName(it)) + '">Ask about this piece</a></div>' +
+        '<p class="fine">Fully insured shipping with adult signature, sent within 2–4 business days. Shipping and sales tax are added at checkout.</p>' +
+        '<p class="fine">Final sale. If it isn\'t as described, authenticity included, you get a full refund with shipping. <a href="' + page("returns.html") + '#designer">Details</a></p>'
+      : '<span class="rv-price">Available at the boutique</span><p class="fine">This piece is sold in person only.</p>';
+    var rows = [["Brand", sp.brand], ["Model", sp.model && sp.model !== rvName(it) ? sp.model : ""], ["Size", sp.size], ["Measurements", it.measurements],
+      ["Comes with", sp.inclusions], ["Condition notes", it.flaws || "None we could find."], ["Reference", it.id]];
+    return '<p class="rv-back"><a href="' + shopHref + '">← ' + (st && st.boutique ? esc(st.name) : "anythrift Reserve") + "</a></p>" +
+      '<div class="rv-item"><div class="rv-gal">' + gal + "</div>" +
+      '<div class="rv-info">' + (it.example ? '<p class="rv-ex">Example listing. It shows how a boutique\'s piece will appear on Reserve and isn\'t for sale.</p>' : "") +
+        '<span class="rv-brand">' + esc(sp.brand || it.category) + "</span><h1>" + esc(rvName(it)) + "</h1>" +
+        '<p class="rv-grade">Condition <b>' + esc(it.condition) + '</b> <a class="fine" href="' + page("reserve.html") + '#condition">About our grades</a></p>' +
+        priceBlock +
+        '<div class="rv-offer"><span class="fine">Offered by</span><b>' + esc(it.store) + "</b>" + esc(it.town) +
+          '. Prefer to see it first? Visit the boutique and buy it there directly.<br><a href="' + shopHref + '">More from this boutique</a></div>' +
+        '<dl class="rv-specs">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" +
+        '<p class="rv-desc">' + esc(it.description) + "</p></div></div>";
+  }
+
   /* ---------- shop page ---------- */
   var grid = $("#grid");
-  var designerMode = grid && grid.getAttribute("data-mode") === "designer";
-  if (grid && designerMode) {
-    var dz = D.items.filter(function (i) { return i.designer && i.status !== "removed"; });
-    dz.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
-    grid.innerHTML = dz.length ? dz.map(cardHtml).join("") :
-      '<div class="dz-empty"><p class="dz-empty-head">The first pieces are on their way.</p>' +
-      "<p>We're starting with a few Westchester designer and vintage boutiques. Their pieces appear here as soon as they're checked and photographed.</p>" +
-      '<p class="fine">Own a boutique? <a href="' + page("for-stores.html") + '">See how it works for shops</a>.</p></div>';
-    fire("shop");
-  } else if (grid) {
+  if (grid) {
     var q = $("#q"), sort = $("#sort"), count = $("#count"), chips = $("#chips"), current = "";
     var shopId = new URLSearchParams(location.search).get("store") || "";
     var shopF = shopId && (D.stores || []).filter(function (s) { return s.id === shopId; })[0];
@@ -75,7 +231,7 @@ function boot() {
       shopNote.innerHTML = "Showing finds at <strong>" + esc(shopF.name) + "</strong>, " + esc(shopF.town) +
         '. <a href="' + page("index.html") + '">Show all shops</a>';
     }
-    var cats = D.items.map(function (i) { return i.category; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
+    var cats = D.items.filter(function (i) { return !i.designer && i.status !== "removed"; }).map(function (i) { return i.category; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).sort();
     chips.innerHTML = ['<button type="button" class="chip-btn" aria-pressed="true" data-cat="">All</button>'].concat(cats.map(function (c) {
       return '<button type="button" class="chip-btn" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
     })).join("");
@@ -158,7 +314,7 @@ function boot() {
   }
 
   var mapEl = $("#map");
-  var countAt = function (s) { return D.items.filter(function (i) { return i.store === s.name && i.status !== "removed"; }).length; };
+  var countAt = function (s) { return D.items.filter(function (i) { return i.store === s.name && i.status !== "removed" && !i.designer; }).length; };
   var mapStores = (D.stores || []).filter(function (s) { return countAt(s) > 0; });
   var realShops = mapStores.some(function (s) { return !s.example; });
   if (mapEl && mapStores.length) {
@@ -167,7 +323,7 @@ function boot() {
       var st = mapStores.filter(function (s) { return s.id === id; })[0];
       if (!st) return;
       $$(".m-pin, .store-list button").forEach(function (n) { n.classList.toggle("is-active", n.getAttribute("data-store") === id); });
-      var its = D.items.filter(function (i) { return i.store === st.name && i.status !== "removed"; });
+      var its = D.items.filter(function (i) { return i.store === st.name && i.status !== "removed" && !i.designer; });
       out.setAttribute("data-store", st.id);
       out.innerHTML = '<div class="store-head"><h2>' + esc(st.name) + '</h2><p class="fine">' + PIN + esc(st.town) + " · " + esc(st.kind) + (st.example ? " · Example shop" : "") +
         " · Open " + esc(st.hours) + '</p></div><div class="grid">' + its.map(cardHtml).join("") + "</div>";
@@ -220,6 +376,20 @@ function boot() {
       if (!it) {
         box.innerHTML = '<div class="prose"><h1>Item not found</h1><p>This item may have sold or the link is wrong. <a href="' + page("index.html") + '">Back to the shop</a>.</p></div>';
         document.title = "Item not found · anythrift";
+        return;
+      }
+      if (it.designer) {
+        rvChrome();
+        document.title = (P ? "dev · " : "") + rvName(it) + " · anythrift Reserve";
+        box.innerHTML = rvItemHtml(it);
+        $$(".rv-thumbs button", box).forEach(function (b) {
+          b.addEventListener("click", function () {
+            var main = $(".rv-gal > .rv-ph img", box); if (main) main.src = b.getAttribute("data-src");
+            $$(".rv-thumbs button", box).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          });
+        });
+        box.setAttribute("data-shown", it.id);
+        fire("item");
         return;
       }
       document.title = (P ? "dev · " : "") + it.title + " · anythrift";
