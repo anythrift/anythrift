@@ -718,3 +718,66 @@ window.AT_SOLD = (function () {
     });
   }).then(function () { clearTimeout(t); go(); });
 })();
+
+/* Grid-size toggle: lets shoppers pick how many items per row (phones: 1/2/3, desktop: 3/4/6). */
+(function () {
+  var mq = window.matchMedia ? window.matchMedia("(max-width: 820px)") : null;
+  var isMobile = function () { return mq ? mq.matches : window.innerWidth <= 820; };
+  var sq = function (x, y, s) { return '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="1"/>'; };
+  var ICONS = {
+    1: sq(1, 1, 14),
+    2: sq(1, 1, 6) + sq(9, 1, 6) + sq(1, 9, 6) + sq(9, 9, 6),
+    3: [0, 1, 2].map(function (r) { return [0, 1, 2].map(function (c) { return sq(1 + c * 5.2, 1 + r * 5.2, 3.8); }).join(""); }).join("")
+  };
+  var icon = function (n) { return '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" style="fill:currentColor">' + ICONS[n] + "</svg>"; };
+  var get = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
+  var set = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode etc. */ } };
+
+  function setup(grid, anchor, name, defDesktop) {
+    if (!grid || !anchor) return;
+    var wrap = document.createElement("div");
+    wrap.className = "grid-meta";
+    anchor.parentNode.insertBefore(wrap, anchor);
+    wrap.appendChild(anchor);
+    var box = document.createElement("div");
+    box.className = "view-toggle";
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "Items per row");
+    wrap.appendChild(box);
+
+    function draw() {
+      var mobile = isMobile();
+      var opts = mobile ? [1, 2, 3] : [3, 4, 6];
+      var def = mobile ? 2 : defDesktop;
+      var key = "at-cols-" + name + "-" + (mobile ? "m" : "d");
+      var cur = parseInt(get(key), 10);
+      if (opts.indexOf(cur) < 0) cur = def;
+      grid.setAttribute("data-cols", String(cur));
+      box.innerHTML = opts.map(function (n, k) {
+        return '<button type="button" data-n="' + n + '" aria-pressed="' + (n === cur) + '" aria-label="' + n + ' per row">' + icon(k + 1) + "</button>";
+      }).join("");
+      [].slice.call(box.querySelectorAll("button")).forEach(function (b) {
+        b.addEventListener("click", function () {
+          var n = parseInt(b.getAttribute("data-n"), 10);
+          set(key, String(n));
+          grid.setAttribute("data-cols", String(n));
+          [].slice.call(box.querySelectorAll("button")).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        });
+      });
+    }
+    draw();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener("change", draw);
+      else if (mq.addListener) mq.addListener(draw);
+    }
+  }
+
+  function init() {
+    setup(document.getElementById("grid"), document.getElementById("count"), "shop", 4);
+    var pieces = document.getElementById("pieces");
+    var rvGrid = document.getElementById("rv-grid");
+    if (pieces && rvGrid) setup(rvGrid, pieces.querySelector("#rv-filters"), "reserve", 4);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
