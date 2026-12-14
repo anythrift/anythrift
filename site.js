@@ -203,7 +203,7 @@ function boot() {
       : held ? '<span class="rv-price">On hold</span><p class="fine">Someone has just purchased this piece. It is on hold while the boutique sets it aside.</p>'
       : canShip ? '<span class="rv-price">' + rvMoney(it.ship_price) + "</span>" +
         '<div class="rv-buy">' + buy + '<a class="rv-btn" href="mailto:' + RV_MAIL + "?subject=" + encodeURIComponent("Question about " + it.id + ": " + rvName(it)) + '">Ask about this piece</a></div>' +
-        '<p class="fine">Fully insured shipping with adult signature, sent within 2–4 business days. Shipping and sales tax are added at checkout.</p>' +
+        '<p class="fine">Fully insured shipping with adult signature, sent within 1–5 days. Shipping and sales tax are added at checkout.</p>' +
         '<p class="fine">Final sale. If it isn\'t as described, authenticity included, you get a full refund with shipping. <a href="' + page("returns.html") + '#designer">Details</a></p>'
       : '<span class="rv-price">Available at the boutique</span><p class="fine">This piece is sold in person only.</p>';
     var rows = [["Brand", sp.brand], ["Model", sp.model && sp.model !== rvName(it) ? sp.model : ""], ["Size", sp.size], ["Measurements", it.measurements],
@@ -499,8 +499,8 @@ function boot() {
               ? '<div class="price">' + money(it.ship_price) + ' <small>+ shipping</small></div>' +
                 '<p class="fine">Shipping and sales tax calculated at checkout.</p>' +
                 (it.designer
-                  ? '<p class="fine">Ships fully insured with adult signature within 2–4 business days. Final sale unless it isn\'t as described, then you get a full refund.</p>'
-                  : '<p class="fine">Ships within 7–9 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>') +
+                  ? '<p class="fine">Ships fully insured with adult signature within 1–5 days. Final sale unless it isn\'t as described, then you get a full refund.</p>'
+                  : '<p class="fine">Ships within 1–5 days from Westchester, NY. The moment you order, the shop is told to set it aside for you. In the rare case it already sold in the store, you get a full refund.</p>') +
                 buy +
                 '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a></p>'
               : '<span class="pill">In-store only</span><p class="fine">This one isn\'t available for shipping. You can see it in person at the shop below.</p>') +
@@ -513,7 +513,7 @@ function boot() {
         dzSpecs = labels.filter(function (l) { return sp[l[0]]; }).map(function (l) { return "<dt>" + l[1] + "</dt><dd>" + esc(sp[l[0]]) + "</dd>"; }).join("");
         dzStd = '<aside class="care-label small" aria-label="Designer standards"><ul>' +
           "<li><strong>Authenticity checked</strong> by the boutique's experts and our photo checklist.</li>" +
-          "<li><strong>Insured, signed for,</strong> ships in 2–4 business days.</li>" +
+          "<li><strong>Insured, signed for,</strong> ships in 1–5 days.</li>" +
           "<li><strong>Final sale.</strong> Full refund if it isn't as described.</li></ul></aside>";
       }
       box.innerHTML =
@@ -613,7 +613,7 @@ function boot() {
       (tit ? (tit.photos && tit.photos[0] ? '<img class="scan-photo thanks-photo" src="' + esc(tit.photos[0]) + '" alt="">' : "") +
         '<p class="cat">' + esc(tit.id) + " · " + esc(tit.store) + ", " + esc(tit.town) + "</p><h2>" + esc(tit.title) + "</h2>" : "") +
       "<h2>What happens next</h2>" +
-      "<p>Your card is held, not charged yet. The shop sets your item aside; once it's confirmed we charge your card and ship within 7–9 days. " +
+      "<p>Your card is held, not charged yet. The shop sets your item aside; once it's confirmed we charge your card and ship within 1–5 days. " +
       "If it already sold in the store, the hold is released and you pay nothing.</p>" +
       "<p>Your card is held, not charged yet — Stripe will email you once your order is confirmed and charged. You'll get tracking by email when it ships.</p>" +
       '<p class="fine"><a href="' + page("returns.html") + '">Returns &amp; refunds</a> · Questions? Email <strong>' + esc(thanks.getAttribute("data-email") || "") + "</strong>" +
