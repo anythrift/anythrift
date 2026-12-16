@@ -24,11 +24,45 @@ window.ANYTHRIFT = {
       "kind": "Example store",
       "lat": 40.9487,
       "lng": -73.7326,
-      "hours": "Demo listing — real items from our first test sales",
+      "hours": "Demo listing \u2014 real items from our first test sales",
       "example": true,
-      "pin_hash": "9cf34ff050bc660a"
+      "pin_hash": "b05aba9178e477e9"
     }
   ],
+  "tags": [
+    "7857c31019268753",
+    "adcb8f560099138e",
+    "c90a4e414d737351",
+    "db89a9dbb1a203e1",
+    "5183fab94cb98fb5",
+    "e365979685dead37",
+    "c6b0302c56541abf",
+    "0836494367b641f0",
+    "8b1c763ac821ef16",
+    "cc7a6d788e15a258",
+    "fc3f8b43bf2e611c",
+    "24ffc2e7b764cef9",
+    "7016faa215f0ef40",
+    "9278fb30e4cd19ae",
+    "96e0a0257690793d",
+    "5fc795ec22a85650",
+    "0bea020ac977c7e7",
+    "9184813e89d6e3d1",
+    "29de148d8ee7338c",
+    "e77880581b59ac7b",
+    "4280be50f1d0f2a6",
+    "5f7a60d4582bda23",
+    "0134cc031034d749",
+    "8944fcfa94d46ff8",
+    "3ad3f1bb92b6054f",
+    "d501c81b6d333cf3",
+    "ca4bb7fcb64ec85d",
+    "c6d040bbcc91a87b",
+    "306382e7f616be33",
+    "02f577106c9c1a8f",
+    "b9b09a0d6d89a3d1"
+  ],
+  "owner_pin_hash": null,
   "items": [
     {
       "id": "AT-0102",
@@ -168,7 +202,8 @@ window.ANYTHRIFT = {
         "photo-AT-0106-5.jpg",
         "photo-AT-0106-6.jpg"
       ],
-      "ship_price": 36.99
+      "ship_price": 36.99,
+      "tag_hash": "7857c31019268753"
     },
     {
       "id": "AT-0107",

@@ -540,3 +540,33 @@ body.rv .view-toggle button[aria-pressed="true"]{background:var(--rv-ink);color:
   .chip-btn{min-height:38px}
   .rv-filters button{padding:12px 0}
 }
+
+/* sold.html v2: shopper ad, PIN pad, big remove button, sticker linking */
+.scan h1 { font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; }
+.scan-title { font-size: 1.2rem; margin: .2rem 0 .6rem; }
+.scan-ad { text-align: center; padding: 1.6rem 1.2rem 1.4rem; border: 1px solid #e3dccd; border-radius: 6px; background: #fbf8f2; box-shadow: 0 0 0 4px #fff, 0 0 0 5px #e3dccd; }
+.scan-kicker { font-family: "IBM Plex Mono", monospace; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #b4621b; margin: 0 0 .4rem; }
+.scan-ad .scan-btn { display: block; text-align: center; }
+.scan-staff { text-align: center; margin: 2.2rem 0 .5rem; }
+.scan-staff .btn { font-size: .9rem; opacity: .8; }
+.scan-remove { background: #a23b2a; border-color: #a23b2a; font-size: 1.4rem; padding: 1.4rem 1rem; }
+.scan-ok { font-size: 1.15rem; }
+.scan-foot { margin-top: 2rem; }
+.pinpad { text-align: center; }
+.pinpad h1 { margin-bottom: .2rem; }
+.pin-dots { display: flex; justify-content: center; gap: 1rem; margin: 1.4rem 0 .2rem; }
+.pin-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #1d5a41; display: block; transition: background .1s; }
+.pin-dots i.on { background: #1d5a41; }
+.pin-dots.shake { animation: pinshake .35s; }
+@keyframes pinshake { 0%,100% { transform: none } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }
+.pin-keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 14px 22px; justify-content: center; margin: .6rem 0 1rem; }
+.pin-keys button { width: 76px; height: 76px; border-radius: 50%; border: 1px solid #d8d0c0; background: #fff; font: 500 1.7rem/1 Inter, system-ui, sans-serif; color: #1f1d1a; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pin-keys button:active { background: #efe9dc; }
+.pin-keys button[data-k="del"] { border-color: transparent; background: none; font-size: 1.4rem; }
+.pick-q { width: 100%; font-size: 1rem; padding: .7rem .8rem; border: 1px solid #c9c2b4; border-radius: 10px; margin: .4rem 0 .8rem; box-sizing: border-box; }
+.pick-list { list-style: none; padding: 0; margin: 0; }
+.pick-list li { margin: 0 0 .5rem; }
+.pick-list button { display: flex; gap: .75rem; align-items: center; width: 100%; text-align: left; background: #fff; border: 1px solid #e3dccd; border-radius: 10px; padding: .5rem; cursor: pointer; font: inherit; color: inherit; }
+.pick-list img, .pick-list button > span:first-child { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; flex: none; background: #efe9dc; }
+.pick-list b { display: block; font-weight: 600; font-size: .95rem; line-height: 1.25; }
+.pick-list small { color: #6b655b; }
