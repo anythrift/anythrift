@@ -60,6 +60,7 @@ function boot() {
     bag: '<path d="M14 30h36l-3 22H17z"/><path d="M14 30l3-4h30l3 4"/><path d="M24 26c0-9 3.5-13 8-13s8 4 8 13"/><path d="M15 36h34" opacity=".45"/><rect x="29" y="34" width="6" height="4.5" rx="1"/>',
     scarf: '<path d="M14 14h36v36H14z"/><path d="M19 19h26v26H19z" opacity=".5"/><circle cx="32" cy="32" r="7"/><path d="M14 50l-3 6M50 50l3 6M14 14l-3-6M50 14l3-6" opacity=".5"/>',
     bracelet: '<ellipse cx="32" cy="34" rx="17" ry="12"/><ellipse cx="32" cy="34" rx="12.5" ry="8" opacity=".5"/><path d="M17 31c2-3 4-5 6-6M41 25c2 1 4 3 6 6M20 41c2 2 5 3 8 4M36 45c3-1 6-2 8-4" />',
+    coat: '<path d="M24 8l-10 8-4 44h44l-4-44-10-8"/><path d="M24 8c2 6 14 6 16 0"/><path d="M32 16v44"/><path d="M14 16c4 4 6 10 6 18M50 16c-4 4-6 10-6 18" opacity=".6"/>',
     loafer: '<path d="M10 42c0-5 4-8 9-9l10-2c4-1 7-6 12-6 6 0 9 4 11 8 2 3 3 6 3 9v2H10z"/><path d="M10 44h45"/><path d="M27 31c3 3 9 3 13 0" opacity=".6"/><path d="M29 35h9" opacity=".6"/>'
   };
   var rvReal = D.items.some(function (i) { return i.designer && i.status !== "removed"; });
@@ -68,21 +69,35 @@ function boot() {
     D.stores = (D.stores || []).concat([{ id: "RVX", name: "Example boutique", town: "Westchester County", kind: "Designer & vintage consignment",
       hours: "By appointment through the boutique", boutique: true, example: true, instagram: "", lat: 40.9655, lng: -73.7470,
       blurb: "This is a preview of a boutique's page on Reserve. Each partner boutique gets one like it: its name at the top, a few words in its own voice, a link to its Instagram, and only its own pieces below." }]);
-    var ex = function (id, art, cat, brand, model, price, grade, size, meas, inc, flaws, desc, photos) {
-      return { id: id, rv_art: art, category: cat, title: model, designer: true, example: true, rv_preview: true, ship_price: price,
+    var ex = function (id, art, cat, brand, model, price, grade, size, meas, inc, flaws, desc, photos, x) {
+      var o = { id: id, rv_art: art, category: cat, title: model, designer: true, example: true, rv_preview: true, ship_price: price,
         condition: grade, flaws: flaws, measurements: meas, description: desc, store: "Example boutique", town: "Westchester County", photos: photos || [],
         specs: { brand: brand, model: model, size: size, inclusions: inc } };
+      for (var k in (x || {})) o[k] = x[k];
+      return o;
     };
     D.items = D.items.concat([
       ex("RV-EX1", "bag", "Bags", "Example house", "Quilted lambskin shoulder bag, 1990s", 2560, "Excellent", "Medium",
         "10 x 6.5 x 3 in; strap drop 9 in", "Dust bag, authenticity card", "Light rubbing on two base corners and faint hairline marks on the clasp, shown in photos.",
-        "An example listing. A real one shows the boutique's own photos of the front, back, base, interior, serial or date code, hardware and every flaw."),
+        "An example listing. A real one shows the boutique's own photos of the front, back, base, interior, serial or date code, hardware and every flaw.", null, { rv_mood: "soft", year: 1995, era: "1990s" }),
       ex("RV-EX2", "scarf", "Accessories", "Example house", "Silk twill scarf, 90 cm", 345, "Pristine", "90 x 90 cm",
-        "35.4 x 35.4 in", "Original box", "None we could find.", "An example listing. Hand-rolled edges, original care label."),
+        "35.4 x 35.4 in", "Original box", "None we could find.", "An example listing. Hand-rolled edges, original care label.", null, { rv_mood: "bright", year: 1989, tone: "#C8452E" }),
       ex("RV-EX3", "bracelet", "Jewelry", "Example house", "Gold-tone link bracelet, 1980s", 480, "Very good", "Fits a 6.5 to 7 in wrist",
-        "7.25 in long; links 0.4 in wide", "Pouch", "Light surface scratches on the clasp from normal wear.", "An example listing. Hallmarks and clasp are photographed close up."),
+        "7.25 in long; links 0.4 in wide", "Pouch", "Light surface scratches on the clasp from normal wear.", "An example listing. Hallmarks and clasp are photographed close up.", null, { rv_mood: "bright", year: 1985, era: "1980s", tone: "#C99A3A" }),
       ex("RV-EX4", "loafer", "Shoes", "Example house", "Calfskin penny loafers", 420, "Excellent", "EU 38 (US 8)",
-        "Insole 9.6 in", "Dust bags", "Light wear on the soles; uppers clean.", "An example listing. Soles, insoles and size stamp are photographed.")
+        "Insole 9.6 in", "Dust bags", "Light wear on the soles; uppers clean.", "An example listing. Soles, insoles and size stamp are photographed.", null, { rv_mood: "soft", year: 1996 }),
+      ex("RV-EX5", "bag", "Bags", "Example house", "Logo canvas shoulder bag", 890, "Very good", "Medium", "11 x 8 x 3 in", "Dust bag",
+        "Light corner wear, shown in photos.", "An example listing.", null, { rv_mood: "bright", year: 1987, season: "Spring", tone: "#2F6B4F" }),
+      ex("RV-EX6", "bag", "Bags", "Example house", "Oxblood patent top-handle bag", 640, "Excellent", "Small", "9 x 6 x 3.5 in", "None",
+        "Faint marks on the base.", "An example listing.", null, { rv_mood: "bright", year: 1991, tone: "#8E1B2C" }),
+      ex("RV-EX7", "coat", "Outerwear", "Example house", "Full-length ranch mink", 1450, "Very good", "Fits US 6 to 8", "Length 46 in", "Garment bag",
+        "Lining lightly worn at the cuffs.", "An example listing.", null, { rv_mood: "soft", year: 1971, season: "Fall" }),
+      ex("RV-EX8", "", "Shoes", "Emilio Pucci", "Printed silk mules", null, "Very good", "EU 38", "", "",
+        "Light wear on the insole, shown in photos.", "An example listing using our own photos.", ["rv-pucci.webp"], { rv_mood: "bright", year: null }),
+      ex("RV-EX9", "", "Shoes", "Jimmy Choo", "Suede platform mules", null, "Very good", "", "", "",
+        "Wear on the wood platform edges.", "An example listing using our own photos.", ["rv-choo.webp"], { rv_mood: "soft", year: null }),
+      ex("RV-EX10", "", "Shoes", "Pancaldi", "Studded suede pumps", null, "Good", "US 6", "", "",
+        "Light scuffing on the toes.", "An example listing using our own photos.", ["rv-pancaldi.webp"], { rv_mood: "soft", year: null })
     ]);
   }
   var rvMoney = function (n) {
@@ -125,7 +140,7 @@ function boot() {
     var sb = $("#sample-bar");
     if (sb) sb.innerHTML = '<div class="wrap"><strong>Preview.</strong> <span class="long">anythrift Reserve opens soon. Pieces marked Example show how listings will look.</span><span class="short">Reserve opens soon · examples only</span></div>';
   }
-  window.AT_SITE.rvCard = rvCard;
+  window.AT_SITE.rvCard = rvCard; window.AT_SITE.rvHref = rvHref; window.AT_SITE.rvMoney = rvMoney; window.AT_SITE.ART = ART;
 
   var rvGrid = $("#rv-grid");
   if (rvGrid) {
