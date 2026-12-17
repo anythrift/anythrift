@@ -143,3 +143,34 @@ body.rv2:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .rv2-more i{width:14px;height:14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:rv2nudge 1.8s ease-in-out infinite}
 @keyframes rv2nudge{50%{transform:rotate(45deg) translate(4px,4px);opacity:.5}}
 @media (prefers-reduced-motion:reduce){.rv2-more i{animation:none}}
+
+/* ---- mobile fixes (Dec 17) ---- */
+html,body.v2,body.rv2{overflow-x:clip}
+.rv2-card .ex{top:20px}
+.rv2 footer.rv-foot,.rv2 footer.rv-foot *{color:#CDB99A}
+.rv2 footer.rv-foot a:hover{color:#F1E3C6}
+@media (max-width:860px){
+  .v2-drawer{top:auto;bottom:84px}
+  .v2-drawer .inside{max-width:calc(100vw - 60px)}
+  .rv2-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .rv2-tabs::-webkit-scrollbar{display:none}
+  .rv2-tabs button{white-space:nowrap;padding:8px 10px}
+  .rv2-bar{gap:12px}
+  .rv2-vitrine{height:470px;margin:0 auto;width:100%;max-width:400px}
+  .rv2-oval{left:50%;transform:translateX(-50%);width:76%;height:400px;top:16px}
+  .rv2-vitrine .h1{left:12%;top:90px;width:64%}
+  .rv2-vitrine .h2{left:auto;right:4%;top:150px;width:26%}
+  .rv2-vitrine .l1{left:2%;top:350px;width:36%}
+  .rv2-ticket{left:auto;right:2%;top:395px;font-size:13px}
+  .rv2-ticket b{font-size:16px}
+  .rv2-card{flex-basis:220px}
+  .rv2-card .bq{max-width:84%}
+  .rv2-belt{height:240px}
+  .rv2-tag{width:min(170px,44%)}
+}
+@media (max-width:860px){
+  .rv2-belt .rv2-tag:nth-child(1){left:0!important;top:10px!important}
+  .rv2-belt .rv2-tag:nth-child(2){left:28%!important;top:120px!important}
+  .rv2-belt .rv2-tag:nth-child(3){left:auto!important;right:0;top:20px!important}
+}
+.v2-drawer.open{transform:none}

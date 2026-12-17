@@ -136,6 +136,7 @@
     var pick = hidden[Math.floor(Math.random() * hidden.length)];
     if (pick) {
       drawer.hidden = false;
+      $(".pull", drawer).addEventListener("click", function () { drawer.classList.toggle("open"); });
       $(".inside", drawer).innerHTML = '<img src="' + esc(pick.photos[0]) + '" alt=""><p><b>' + esc(pick.title.split(" ").slice(0, 5).join(" ")) + "</b>" + esc(pick.town || "") + " &middot; " + (S.money ? S.money(pick.ship_price) : pick.ship_price) +
         '<br><a href="item-' + pick.id + '.html">Take a look &rarr;</a></p>';
     }
