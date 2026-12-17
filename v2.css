@@ -174,3 +174,15 @@ html,body.v2,body.rv2{overflow-x:clip}
   .rv2-belt .rv2-tag:nth-child(3){left:auto!important;right:0;top:20px!important}
 }
 .v2-drawer.open{transform:none}
+/* ---- a little vintage in the colourful room (Dec 17) ---- */
+.rv2-room.bright:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.11;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23E9C98C' stroke-width='.8'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Cpath d='M32 22c4 4 4 6 0 10c-4-4-4-6 0-10zM32 32c4 4 4 6 0 10c-4-4-4-6 0-10z'/%3E%3Ccircle cx='32' cy='32' r='1.5'/%3E%3C/svg%3E");
+ box-shadow:inset 0 0 160px rgba(10,2,6,.55)}
+.rv2-room.bright>*{position:relative;z-index:1}
+.rv2-room.bright .wrap:before{content:"\2766";display:block;text-align:center;font-family:var(--old);font-size:24px;line-height:1;color:#D9A441;opacity:.7;margin:-18px auto 16px;max-width:340px;
+ background:linear-gradient(rgba(217,164,65,.55),rgba(217,164,65,.55)) left 50%/42% 1px no-repeat,linear-gradient(rgba(217,164,65,.55),rgba(217,164,65,.55)) right 50%/42% 1px no-repeat}
+.rv2-room.bright:after{background:linear-gradient(transparent,rgba(59,44,33,.9)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .65 0 0 0 0 .4 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")!important;top:0;height:auto!important;mix-blend-mode:soft-light}
+.rv2-room.bright .rv2-card .yr{box-shadow:0 8px 16px -8px rgba(0,0,0,.7),inset 0 0 12px rgba(150,100,40,.25)}
+.rv2-room.bright .rv2-card .fr:before,.rv2-room.bright .rv2-card .fr:after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(217,164,65,.8);pointer-events:none}
+.rv2-room.bright .rv2-card .fr:before{left:6px;bottom:6px;border-right:0;border-top:0}
+.rv2-room.bright .rv2-card .fr:after{right:6px;bottom:6px;border-left:0;border-top:0}
