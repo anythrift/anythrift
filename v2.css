@@ -190,3 +190,9 @@ html,body.v2,body.rv2{overflow-x:clip}
 .rv2-rail>.grp{flex:0 0 auto}
 .grp>.rv2-card,.grp>.gl{flex-shrink:0}
 .gl{width:auto;min-width:26px}
+
+/* rail without group wrappers: every child has a fixed size (Safari-proof) */
+.rv2-rail{gap:30px;align-items:flex-start}
+.rv2-rail>.gl{flex:0 0 28px;width:28px;height:300px;display:flex;align-items:flex-end;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);padding:0;border-right:0;border-left:1px solid rgba(255,255,255,.22);margin-left:16px;align-self:flex-start}
+.rv2-rail>.rv2-card{flex:0 0 250px;width:250px}
+@media (max-width:860px){.rv2-rail>.rv2-card{flex-basis:220px;width:220px}}

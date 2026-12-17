@@ -57,7 +57,7 @@
       var n = 0, bright = mood === "bright";
       var rail = cats.map(function (c) {
         var list = pool.filter(function (i) { return i.category === c; }).sort(cmp[state.sort]);
-        return '<div class="grp" data-g="' + esc(c) + '"><span class="gl">' + esc(gname(c)) + "</span>" + list.map(function (i) { return card(i, n++, bright); }).join("") + "</div>";
+        return '<span class="gl" data-g="' + esc(c) + '">' + esc(gname(c)) + "</span>" + list.map(function (i) { return card(i, n++, bright); }).join("");
       }).join("");
       var line = bright ? "" : '<p class="rv2-line">Mink, suede, camel and leather.</p>';
       var filt = state.brand ? '<button class="rv2-clear" type="button">Showing ' + esc(state.brand) + ' &times;</button>' : "";
@@ -71,14 +71,14 @@
       var r = $(".rv2-rail", el);
       $$("[data-go]", el).forEach(function (b) {
         b.addEventListener("click", function () {
-          var g = $('.grp[data-g="' + b.getAttribute("data-go") + '"]', r);
+          var g = $('.gl[data-g="' + b.getAttribute("data-go") + '"]', r);
           if (g) r.scrollTo({ left: g.offsetLeft - r.offsetLeft - 8, behavior: "smooth" });
         });
       });
       var tabs = $$("[data-go]", el);
       r.addEventListener("scroll", function () {
         var x = r.scrollLeft + 40, cur = null;
-        $$(".grp", r).forEach(function (g) { if (g.offsetLeft - r.offsetLeft <= x) cur = g.getAttribute("data-g"); });
+        $$(".gl", r).forEach(function (g) { if (g.offsetLeft - r.offsetLeft <= x) cur = g.getAttribute("data-g"); });
         tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.getAttribute("data-go") === cur)); });
       }, { passive: true });
       $(".rv2-arrow.l", el).onclick = function () { r.scrollBy({ left: -r.clientWidth * 0.8, behavior: "smooth" }); };
