@@ -186,3 +186,7 @@ html,body.v2,body.rv2{overflow-x:clip}
 .rv2-room.bright .rv2-card .fr:before,.rv2-room.bright .rv2-card .fr:after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(217,164,65,.8);pointer-events:none}
 .rv2-room.bright .rv2-card .fr:before{left:6px;bottom:6px;border-right:0;border-top:0}
 .rv2-room.bright .rv2-card .fr:after{right:6px;bottom:6px;border-left:0;border-top:0}
+/* iOS Safari: keep rail groups and cards from shrinking into each other */
+.rv2-rail>.grp{flex:0 0 auto}
+.grp>.rv2-card,.grp>.gl{flex-shrink:0}
+.gl{width:auto;min-width:26px}
