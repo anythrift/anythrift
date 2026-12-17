@@ -43,7 +43,7 @@
       var href = S.rvHref ? S.rvHref(i) : "#";
       return '<a class="rv2-card' + (sold ? " sold" : "") + '" href="' + href + '" style="--d:' + (n * 70) + 'ms">' + ooze +
         '<span class="fr">' + art + (i.example ? '<span class="ex">Example</span>' : "") +
-        '<span class="yr' + (w ? "" : " unk") + '">' + (w ? esc(w) : "date unconfirmed") + "</span></span>" +
+        '<span class="yr' + (w ? "" : " unk") + '">' + (w ? esc(w) : "date unconfirmed") + "</span>" + (i.store ? '<span class="bq">' + esc(i.store) + "</span>" : "") + "</span>" +
         '<span class="br">' + esc(brand(i) || gname(i.category)) + "</span><b>" + esc(name(i)) + "</b>" + (price ? '<span class="pr">' + price + "</span>" : "") + "</a>";
     };
 
@@ -66,7 +66,8 @@
         "</div>" + filt + '<label class="rv2-sort"><span>Sort</span><select>' +
         Object.keys(SORTS).map(function (k) { return '<option value="' + k + '"' + (k === state.sort ? " selected" : "") + ">" + SORTS[k] + "</option>"; }).join("") +
         '</select></label></div></div><div class="rv2-railwrap"><button class="rv2-arrow l" type="button" aria-label="Scroll left">&larr;</button><div class="rv2-rail" tabindex="0">' + rail +
-        '</div><button class="rv2-arrow r" type="button" aria-label="Scroll right">&rarr;</button></div>';
+        '</div><button class="rv2-arrow r" type="button" aria-label="Scroll right">&rarr;</button></div>' +
+        '<a class="rv2-more" href="' + (mood === "bright" ? "#rv2-soft" : "#boutiques") + '" aria-label="More below"><span>' + (mood === "bright" ? "More below" : "The boutiques") + '</span><i></i></a>';
       var r = $(".rv2-rail", el);
       $$("[data-go]", el).forEach(function (b) {
         b.addEventListener("click", function () {

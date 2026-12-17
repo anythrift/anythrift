@@ -80,7 +80,7 @@ body.rv2:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .rv2-room{color:#F3E4CF;padding:56px 0 64px;position:relative;overflow:hidden}
 .rv2-room.bright{background:radial-gradient(ellipse at 15% 0%,#5A1838,#2E0E1F 72%);min-height:calc(100vh - 150px)}
 .rv2-room.soft{background:linear-gradient(#3B2C21 0,#4E3B2D 140px,#5A4434 60%,#4A382B);padding-top:46px}
-.rv2-room.bright:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(59,44,33,.9));pointer-events:none}
+.rv2-room.bright:after{z-index:0;content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,rgba(59,44,33,.9));pointer-events:none}
 .rv2-line{font-family:var(--old);font-style:italic;font-size:20px;opacity:.8;margin:0 0 6px}
 .rv2-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .rv2-tabs{display:flex;gap:4px;flex-wrap:wrap}
@@ -133,3 +133,13 @@ body.rv2:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
 .rv2 .rv-sec{border-top:1px solid rgba(43,30,22,.25)}
 .rv2 footer.rv-foot{background:#2B1E16}
 @media (max-width:860px){.rv2-mastrow{grid-template-columns:1fr auto}.rv2-nav{display:none}.rv2-hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:30px}.rv2-vitrine{height:440px}.rv2-oval{height:420px}.rv2-vitrine .h1{top:80px}.rv2-vitrine .l1{top:350px}.rv2-ticket{top:400px}.rv2-est .mid{display:none}.rv2-houses .wrap{grid-template-columns:1fr}.rv2-card{flex-basis:210px}.rv2-arrow{display:none}.rv2-room.bright{min-height:0}}
+
+/* boutique chip on each card: small dark ribbon, brass type */
+.rv2-card .bq{position:absolute;left:14px;top:-11px;z-index:2;background:#1E140D;color:#D9B77A;font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px 5px 20px;border:1px solid rgba(217,183,122,.45);box-shadow:0 8px 16px -8px rgba(0,0,0,.7);transform:rotate(-1deg);max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv2-card .bq:before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#D9B77A}
+/* "more below" nudge at the bottom of each room */
+.rv2-more{display:flex;flex-direction:column;align-items:center;gap:6px;margin:26px auto 0;width:max-content;color:inherit;text-decoration:none;font-family:var(--sc);font-size:14px;letter-spacing:.16em;opacity:.75}
+.rv2-more:hover{opacity:1}
+.rv2-more i{width:14px;height:14px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:rv2nudge 1.8s ease-in-out infinite}
+@keyframes rv2nudge{50%{transform:rotate(45deg) translate(4px,4px);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.rv2-more i{animation:none}}
