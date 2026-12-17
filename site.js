@@ -93,11 +93,11 @@ function boot() {
       ex("RV-EX7", "coat", "Outerwear", "Example house", "Full-length ranch mink", 1450, "Very good", "Fits US 6 to 8", "Length 46 in", "Garment bag",
         "Lining lightly worn at the cuffs.", "An example listing.", null, { rv_mood: "soft", year: 1971, season: "Fall" }),
       ex("RV-EX8", "", "Shoes", "Emilio Pucci", "Printed silk mules", null, "Very good", "EU 38", "", "",
-        "Light wear on the insole, shown in photos.", "An example listing using our own photos.", ["rv-pucci.webp"], { rv_mood: "bright", year: null }),
+        "Light wear on the insole, shown in photos.", "An example listing using our own photos.", ["rv-pucci-1.jpg", "rv-pucci-2.jpg", "rv-pucci-3.jpg"], { cut: "rv-pucci.webp",  rv_mood: "bright", year: null }),
       ex("RV-EX9", "", "Shoes", "Jimmy Choo", "Suede platform mules", null, "Very good", "", "", "",
-        "Wear on the wood platform edges.", "An example listing using our own photos.", ["rv-choo.webp"], { rv_mood: "soft", year: null }),
+        "Wear on the wood platform edges.", "An example listing using our own photos.", ["rv-choo-1.jpg", "rv-choo-2.jpg", "rv-choo-3.jpg"], { cut: "rv-choo.webp",  rv_mood: "soft", year: null }),
       ex("RV-EX10", "", "Shoes", "Pancaldi", "Studded suede pumps", null, "Good", "US 6", "", "",
-        "Light scuffing on the toes.", "An example listing using our own photos.", ["rv-pancaldi.webp"], { rv_mood: "soft", year: null })
+        "Light scuffing on the toes.", "An example listing using our own photos.", ["rv-pancaldi-1.jpg", "rv-pancaldi-2.jpg", "rv-pancaldi-3.jpg"], { cut: "rv-pancaldi.webp",  rv_mood: "soft", year: null })
     ]);
   }
   var rvMoney = function (n) {

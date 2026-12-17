@@ -32,7 +32,7 @@
     if (cnt) { var live = all.filter(function (i) { return i.status !== "sold"; }).length; cnt.innerHTML = "&#10022; " + live + " piece" + (live === 1 ? "" : "s") + " on the floor"; }
 
     var card = function (i, n, bright) {
-      var img = (i.photos || [])[0], sold = i.status === "sold";
+      var img = i.cut || (i.photos || [])[0], sold = i.status === "sold";
       var art = img ? '<img src="' + esc(img) + '" alt="' + esc(name(i)) + '" loading="lazy">'
         : '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">' + ((S.ART || {})[i.rv_art] || (S.ART || {}).bag || "") + "</svg>";
       var ooze = "";
