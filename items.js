@@ -24,9 +24,21 @@ window.ANYTHRIFT = {
       "kind": "Example store",
       "lat": 40.9487,
       "lng": -73.7326,
-      "hours": "Demo listing \u2014 real items from our first test sales",
+      "hours": "Demo listing — real items from our first test sales",
       "example": true,
       "pin_hash": "b05aba9178e477e9"
+    },
+    {
+      "id": "S1",
+      "name": "Saved by Zero",
+      "town": "Harrison",
+      "kind": "Designer & vintage boutique",
+      "lat": 40.9691,
+      "lng": -73.7127,
+      "hours": "Thu–Sun",
+      "boutique": true,
+      "instagram": "savedbyzero84",
+      "blurb": "Where luxury meets European flea market. A zero-waste designer and vintage boutique on Calvert Street in Harrison, mixing high and low on purpose."
     }
   ],
   "tags": [
@@ -144,6 +156,145 @@ window.ANYTHRIFT = {
   ],
   "owner_pin_hash": null,
   "items": [
+    {
+      "id": "AT-0201",
+      "title": "Hermès Kellyfestival bag charm, white Swift, gold hardware",
+      "category": "Accessories",
+      "rv_art": "bag",
+      "rv_mood": "soft",
+      "condition": "New",
+      "flaws": "",
+      "measurements": "Message us for measurements.",
+      "description": "A miniature Kelly in white Swift calfskin with gold-plated hardware and a working turn-lock, a saddle-stitched flap and a long, thin leather strap with a mini Kelly clasp plate. Hang it from a bag handle or wear it on its own. Heat stamp \"HERMÈS PARIS MADE IN FRANCE\" under the turn-lock and \"-HERMÈS-PARIS-\" engraved on the clasp plate. New, with Hermès tags still attached.",
+      "ship_price": 1950,
+      "specs": {
+        "brand": "Hermès",
+        "model": "Kellyfestival bag charm",
+        "size": "One size",
+        "inclusions": "Orange box, shopping bag, ribbon, tissue, care booklet, tags"
+      },
+      "photos": [
+        "photo-AT-0201-1.jpg",
+        "photo-AT-0201-2.jpg",
+        "photo-AT-0201-3.jpg",
+        "photo-AT-0201-4.jpg",
+        "photo-AT-0201-5.jpg",
+        "photo-AT-0201-6.jpg",
+        "photo-AT-0201-7.jpg"
+      ],
+      "store": "Saved by Zero",
+      "town": "Harrison",
+      "payment_link": "",
+      "status": "live",
+      "designer": true,
+      "example": false,
+      "sold_hash": "40c9ab7fc5be7e7f"
+    },
+    {
+      "id": "AT-0202",
+      "title": "EMBA full-length mink coat, pale cream / pearl",
+      "category": "Outerwear",
+      "rv_art": "coat",
+      "rv_mood": "soft",
+      "era": "Vintage",
+      "condition": "Excellent",
+      "flaws": "None we could find. The leather is soft and supple, with no cracking.",
+      "measurements": "No size tag. Message us for measurements.",
+      "description": "Vintage EMBA \"the American Mink\" coat, full length, in a soft pale cream / pearl shade. Wide plush shawl collar, long sleeves, side slash pockets and hook closures, with pelts running in long strips to a full, swingy hem. Lined in tan satin.",
+      "ship_price": 3050,
+      "specs": {
+        "brand": "EMBA",
+        "model": "Full-length mink coat",
+        "size": "No size tag (ask for measurements)",
+        "inclusions": "None"
+      },
+      "photos": [
+        "photo-AT-0202-1.jpg",
+        "photo-AT-0202-2.jpg",
+        "photo-AT-0202-3.jpg",
+        "photo-AT-0202-4.jpg",
+        "photo-AT-0202-5.jpg",
+        "photo-AT-0202-6.jpg"
+      ],
+      "store": "Saved by Zero",
+      "town": "Harrison",
+      "payment_link": "",
+      "status": "live",
+      "designer": true,
+      "example": false,
+      "sold_hash": "268c3f03a8b9e63e"
+    },
+    {
+      "id": "AT-0203",
+      "title": "Buscemi 100MM high-top sneakers, red leather",
+      "category": "Shoes",
+      "rv_art": "loafer",
+      "rv_mood": "bright",
+      "tone": "#B3202A",
+      "condition": "Good",
+      "flaws": "Light toe-box creasing, light outsole wear, light scuffs on the sole sidewall at the heel, small insole marks, light marks on the hardware. All shown in photos.",
+      "measurements": "Tagged size 9.5. Message us for insole length.",
+      "description": "Buscemi's 100MM high-tops in red pebbled leather with a matching red sole and tan leather lining. Gold-tone padlock on the ankle strap, twist-lock tongue hardware and the keyhole key pull at the heel, with its key. Made in Italy.",
+      "ship_price": 219,
+      "specs": {
+        "brand": "Buscemi",
+        "model": "100MM high-top",
+        "size": "9.5",
+        "inclusions": "Padlock and key"
+      },
+      "photos": [
+        "photo-AT-0203-1.jpg",
+        "photo-AT-0203-2.jpg",
+        "photo-AT-0203-3.jpg",
+        "photo-AT-0203-4.jpg",
+        "photo-AT-0203-5.jpg",
+        "photo-AT-0203-6.jpg",
+        "photo-AT-0203-7.jpg"
+      ],
+      "store": "Saved by Zero",
+      "town": "Harrison",
+      "payment_link": "",
+      "status": "live",
+      "designer": true,
+      "example": false,
+      "sold_hash": "4738611c1b017046"
+    },
+    {
+      "id": "AT-0204",
+      "title": "Gucci black leather pumps, lizard-embossed crossover toe",
+      "category": "Shoes",
+      "rv_art": "loafer",
+      "rv_mood": "soft",
+      "era": "Vintage",
+      "condition": "Fair",
+      "flaws": "Insole pads worn and peeling, insole lining discoloured, heavy sole wear, worn heel tips. Uppers in good shape. All shown in photos.",
+      "measurements": "EU 38 AA (narrow). Message us for heel height.",
+      "description": "Vintage Gucci pumps in black leather with a lizard-embossed toe panel crossed by two leather bands, a shaped mid heel and a softly pointed toe. Gucci crest \"Made in Italy\" insole label, style stamp 101 4137 38, GG sole stamps with 38 AA. A cobbler can refresh the heel tips and insole pads.",
+      "ship_price": 92,
+      "specs": {
+        "brand": "Gucci",
+        "model": "Crossover-toe pumps",
+        "size": "EU 38 AA",
+        "inclusions": "None"
+      },
+      "photos": [
+        "photo-AT-0204-1.jpg",
+        "photo-AT-0204-2.jpg",
+        "photo-AT-0204-3.jpg",
+        "photo-AT-0204-4.jpg",
+        "photo-AT-0204-5.jpg",
+        "photo-AT-0204-6.jpg",
+        "photo-AT-0204-7.jpg",
+        "photo-AT-0204-8.jpg"
+      ],
+      "store": "Saved by Zero",
+      "town": "Harrison",
+      "payment_link": "",
+      "status": "live",
+      "designer": true,
+      "example": false,
+      "sold_hash": "a530ab326724a9c3"
+    },
     {
       "id": "AT-0102",
       "title": "Lauren Ralph Lauren Boys Black Dress Pants 14R 27W Flat Front Suit Separates",
