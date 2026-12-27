@@ -296,6 +296,40 @@ window.ANYTHRIFT = {
       "sold_hash": "a530ab326724a9c3"
     },
     {
+      "id": "AT-0205",
+      "title": "Louis Vuitton Monogram Looping shoulder bag",
+      "category": "Accessories",
+      "rv_art": "bag",
+      "rv_mood": "soft",
+      "era": "Vintage",
+      "condition": "Good",
+      "flaws": "Heavy patina on the vachetta strap and tabs: darkened to deep honey, with dark spots, creasing and some edge wear. Light rubbing on the bottom corners, light marks on the lining. Canvas clean, no tears we can see. All shown in photos.",
+      "measurements": "Message us for measurements.",
+      "description": "The Louis Vuitton Looping in classic Monogram canvas: a slouchy, easy shoulder bag with a fixed looping vachetta strap, a brass top zip with an LV-engraved pull, and a beige Alcantara interior with a zip pocket. Heat stamp \"Louis Vuitton Paris made in France\" on the interior tab. Comes with a dust bag.",
+      "ship_price": 385,
+      "specs": {
+        "brand": "Louis Vuitton",
+        "model": "Looping",
+        "size": "One size",
+        "inclusions": "Dust bag"
+      },
+      "photos": [
+        "photo-AT-0205-1.jpg",
+        "photo-AT-0205-2.jpg",
+        "photo-AT-0205-3.jpg",
+        "photo-AT-0205-4.jpg",
+        "photo-AT-0205-5.jpg",
+        "photo-AT-0205-6.jpg"
+      ],
+      "store": "Saved by Zero",
+      "town": "Harrison",
+      "payment_link": "",
+      "status": "live",
+      "designer": true,
+      "example": false,
+      "sold_hash": "71329f73e03ca7a4"
+    },
+    {
       "id": "AT-0102",
       "title": "Lauren Ralph Lauren Boys Black Dress Pants 14R 27W Flat Front Suit Separates",
       "category": "Clothing",
