@@ -226,20 +226,20 @@ window.ANYTHRIFT = {
     },
     {
       "id": "AT-0203",
-      "title": "Buscemi 100MM high-top sneakers, red leather",
+      "title": "Buscemi 100MM high-top sneakers, red leather, women's 9.5",
       "category": "Shoes",
       "rv_art": "loafer",
       "rv_mood": "bright",
       "tone": "#B3202A",
       "condition": "Good",
       "flaws": "Light toe-box creasing, light outsole wear, light scuffs on the sole sidewall at the heel, small insole marks, light marks on the hardware. All shown in photos.",
-      "measurements": "Tagged size 9.5. Message us for insole length.",
+      "measurements": "Women's US 9.5 (about EU 40). Message us for insole length.",
       "description": "Buscemi's 100MM high-tops in red pebbled leather with a matching red sole and tan leather lining. Gold-tone padlock on the ankle strap, twist-lock tongue hardware and the keyhole key pull at the heel, with its key. Made in Italy.",
-      "ship_price": 219,
+      "ship_price": 149,
       "specs": {
         "brand": "Buscemi",
         "model": "100MM high-top",
-        "size": "9.5",
+        "size": "Women's US 9.5",
         "inclusions": "Padlock and key"
       },
       "photos": [
